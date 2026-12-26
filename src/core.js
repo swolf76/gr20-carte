@@ -134,6 +134,12 @@ function pace(log) { const a = log.reduce((s, x) => s + x.real, 0), b = log.redu
 /* Plus longue portion sans eau recensée entre deux kilomètres. */
 function dry(km, k0, k1) { const K = [k0, ...km.filter(k => k > k0 && k < k1).sort((a, b) => a - b), k1]; let b = [0, k0]; for (let i = 1; i < K.length; i++) if (K[i] - K[i - 1] > b[0]) b = [K[i] - K[i - 1], K[i - 1]]; return { len: b[0], from: b[1] }; }
 const dms = (v, p, n) => { const a = Math.abs(v), d = Math.floor(a), m = Math.floor((a - d) * 60), s = ((a - d) * 60 - m) * 60; return `${d}° ${String(m).padStart(2, '0')}' ${s.toFixed(1).padStart(4, '0')}" ${v >= 0 ? p : n}`; };
-const api = { pace, dry, dms, climb, zip, wxName, wxKind, normals, km2, decode, buildRoute, hours, seg, days, balance, peaks, atKm, project, sun, addDays, gpx, tiles };
+/* Grandes montées et descentes : on ne change de sens qu'après un retournement d'au moins `th` mètres. */
+function slopes(pts, i0, i1, th = 150) { const cut = [i0]; let dir = 0, hi = i0, lo = i0;
+  for (let i = i0 + 1; i <= i1; i++) { const e = pts[i][2]; if (e > pts[hi][2]) hi = i; if (e < pts[lo][2]) lo = i;
+    if (dir >= 0 && pts[hi][2] - e >= th) { if (hi > cut[cut.length - 1]) cut.push(hi); dir = -1; lo = i; } else if (dir <= 0 && e - pts[lo][2] >= th) { if (lo > cut[cut.length - 1]) cut.push(lo); dir = 1; hi = i; } }
+  const last = cut[cut.length - 1], tail = dir > 0 ? hi : dir < 0 ? lo : i1; if (tail > last) cut.push(tail); if (cut[cut.length - 1] < i1) cut.push(i1);
+  return cut.slice(1).map((b, k) => ({ i0: cut[k], i1: b, km: pts[b][3] - pts[cut[k]][3], d: pts[b][2] - pts[cut[k]][2] })).filter(s => Math.abs(s.d) >= th); }
+const api = { slopes, pace, dry, dms, climb, zip, wxName, wxKind, normals, km2, decode, buildRoute, hours, seg, days, balance, peaks, atKm, project, sun, addDays, gpx, tiles };
 if (typeof module !== 'undefined') module.exports = api; else root.Core = api;
 })(typeof self !== 'undefined' ? self : this);

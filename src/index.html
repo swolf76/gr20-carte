@@ -2,7 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Carte GR20</title>
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#171b19" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#14181a">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="GR20">
 <!--PWA--><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><!--/PWA-->
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
@@ -16,7 +16,6 @@
       <button id="d3" aria-pressed="false">Relief 3D</button>
       <button id="fit">Tout voir</button>
       <button id="marks" aria-pressed="true">Eau et sorties</button>
-      <button id="sos" class="sos">Urgence</button>
     </div>
     <p id="toast" role="status" hidden></p>
   </main>
@@ -30,10 +29,11 @@
     <header><h1 id="title"></h1><p id="sum"></p>
       <button id="afold" class="mini" aria-expanded="true">Replier</button></header>
     <nav role="tablist" aria-label="Rubriques">
-      <button role="tab" id="t-plan" aria-controls="p-plan">Étapes</button><button role="tab" id="t-day" aria-controls="p-day">Jour</button><button role="tab" id="t-wx" aria-controls="p-wx">Météo</button><button role="tab" id="t-food" aria-controls="p-food">Tables</button><button role="tab" id="t-book" aria-controls="p-book">Pratique</button><button role="tab" id="t-tools" aria-controls="p-tools">Outils</button>
+      <button role="tab" id="t-plan" aria-controls="p-plan">Carnet</button><button role="tab" id="t-day" aria-controls="p-day">Étape</button><button role="tab" id="t-wx" aria-controls="p-wx">Météo</button><button role="tab" id="t-food" aria-controls="p-food">Tables</button><button role="tab" id="t-book" aria-controls="p-book">Pratique</button><button role="tab" id="t-tools" aria-controls="p-tools">Outils</button>
     </nav>
     <div class="body">
       <section role="tabpanel" id="p-plan" aria-labelledby="t-plan">
+        <div class="carnet-top"><button id="mapbtn" data-map>Voir la carte</button></div>
         <div id="days"></div>
         <h2>Changer le découpage</h2>
         <div class="row" id="plans"></div>

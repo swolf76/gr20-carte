@@ -27,4 +27,5 @@ T['normales météo'] = () => { const r = C.normals([{ time: ['2020-06-20', '202
 T['eau et échappatoires sur la trace'] = () => { assert(R.water.length > 20 && R.water.every(w => w.off <= 200)); assert.equal(R.exits.length, D.exits.length); R.exits.forEach((e, k) => k && assert(e.km >= R.exits[k - 1].km)); assert(!C.buildRoute(D, { cretes: 1 }).exits.some(e => e.to === 'Canaglia')); };
 T['recalage du rythme et tronçon sec'] = () => { assert.equal(C.pace([{ real: 6, plan: 5 }, { real: 6, plan: 5 }]), 1.2); assert.equal(C.pace([]), 1); assert.deepEqual(C.dry([9, 3], 0, 10), { len: 6, from: 3 }); };
 T['coordonnées en degrés, minutes, secondes'] = () => assert.equal(C.dms(42.5, 'N', 'S'), `42° 30' 00.0" N`);
+T['montées et descentes'] = () => { const p = [100, 400, 380, 700, 300, 320, 290, 600].map((e, k) => [0, 0, e, k]); assert.deepEqual(C.slopes(p, 0, 7).map(s => [s.i0, s.i1, s.d]), [[0, 3, 600], [3, 6, -410], [6, 7, 310]]); };
 let ko = 0; for (const n in T) try { T[n](); console.log('ok  ', n); } catch (e) { ko++; console.log('ÉCHEC', n, e.message); } process.exit(ko ? 1 : 0);
