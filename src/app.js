@@ -86,7 +86,7 @@ function overlay(st) {
 async function loadBase() { if (!map) return; const t = ++styleToken, st = await baseStyle(S.base); if (t !== styleToken) return; map.setStyle(overlay(st), { diff: false }); }
 function bounds(a, b) { const x = new maplibregl.LngLatBounds(); for (let i = a; i <= b; i++) x.extend([R.pts[i][0], R.pts[i][1]]); return x; }
 const pad = () => { const h = map.getContainer().clientHeight; return { top: Math.min(34, h * .12), bottom: innerWidth < 900 && $('app').dataset.view === 'grande' ? 110 : Math.min(40, h * .12), left: 40, right: Math.max(52, Math.min(110, map.getContainer().clientWidth * .2)) }; };
-function fit() { if (!map) return; const d = days[sel]; map.fitBounds(d ? bounds(d.i0, d.i1) : bounds(0, R.pts.length - 1), { padding: pad(), duration: matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 700, bearing: map.getBearing(), pitch: map.getPitch() }); }
+function fit() { if (!map) return; const d = wide ? null : days[sel]; map.fitBounds(d ? bounds(d.i0, d.i1) : bounds(0, R.pts.length - 1), { padding: pad(), duration: matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 700, bearing: map.getBearing(), pitch: map.getPitch() }); }
 function mk(cls, html, p, opt) { const e = document.createElement(opt && opt.btn ? 'button' : 'div'); e.className = cls; e.innerHTML = html; const m = new maplibregl.Marker(Object.assign({ element: e, anchor: 'center' }, opt && opt.m)).setLngLat([p[0], p[1]]).addTo(map); markers.push(m); return e; }
 function popup(i) {
   const s = ST[i], on = S.nights.includes(s.n), e = document.createElement('div');
@@ -206,7 +206,7 @@ function contact(n) {
 const rsvSel = n => `<select data-rsv="${esc(n)}" aria-label="Réservation ${esc(n)}">${Object.keys(RSV).map(k => `<option value="${k}"${rsv(n) === k ? ' selected' : ''}>${RSV[k]}</option>`).join('')}</select>`;
 function dayInfo(i) { const d = days[i], P = R.pts.slice(d.i0, d.i1 + 1); let hi = P[0], lo = P[0]; for (const p of P) { if (p[2] > hi[2]) hi = p; if (p[2] < lo[2]) lo = p; } const mid = []; for (let k = d.a; k <= d.b; k++) { const s = C.seg(R, d.a, k, speeds()); mid.push({ n: ST[k].n, ele: ST[k].ele, km: s.km, t: s.t * d.f }); } return { d, hi, lo, mid }; }
 /* Résumé d'abord ; tout le détail à la demande. */
-let full = false, mapOpen = false, big = false;
+let full = false, mapOpen = false, big = false, wide = false, carnetY = 0;
 function chips(d) { const W = R.water.filter(w => w.km >= d.k0 - .1 && w.km <= d.k1 + .1), at = []; for (let k = d.a; k <= d.b; k++) at.push(R.pts[R.at[k]][3]); const dry = C.dry(W.filter(w => !w.i).map(w => w.km).concat(at), d.k0, d.k1), X = R.exits.filter(x => x.km >= d.k0 + .5 && x.km <= d.k1 - .5), n = ST[d.b].n, c = [];
   c.push(`<span class="chip eau">${W.length} source${W.length > 1 ? 's' : ''} · ${n1(dry.len)} km sans eau</span>`); c.push(`<span class="chip">${X.length ? 'Sortie en route : ' + X.map(x => esc(x.to)).join(', ') : 'Pas de sortie en cours d\'étape'}</span>`);
   if (d.b !== LAST) c.push(`<span class="chip">Nuit : ${rsv(n) ? RSV[rsv(n)].toLowerCase() : 'à réserver'}</span>`); if (/^Pas de dortoir/.test(D.contacts[n]?.note || '')) c.push('<span class="chip bad">Pas de dortoir</span>'); return `<div class="chips">${c.join('')}</div>`; }
@@ -336,14 +336,21 @@ function listBind(host) { host.querySelectorAll('[data-l]').forEach(e => { const
 function transport() { const T = D.transport; if (!T) return ''; const f = x => `<div class="b"><b>${esc(x.n)}</b><br>${esc(x.t)}<div class="ln">${x.tel ? telF(x.tel) : ''}${x.url ? ext(x.url, 'Site') : ''}</div></div>`; return `<h2>Rejoindre Calenzana</h2>${T.aller.map(f).join('')}<h2>Repartir de Conca</h2>${T.retour.map(f).join('')}<p class="hint">Relevé en ${esc(T.date)} sur ${ext(T.src, 'gr20-infos.com')}. Horaires 2027 à vérifier.</p>`; }
 const PANES = { plan: renderPlan, day: renderDay, wx: renderWx, food: renderFood, book: renderBook, tools: () => {} };
 function mapBar() { if (sel < 0) return; const d = days[sel]; $('mtxt').innerHTML = `<b>J${sel + 1} → ${esc(ST[d.b].n)}</b><small>${n1(d.km)} km · +${n0(d.up)} m · ${hm(d.t)}</small>`; $('mprev').disabled = !sel; $('mnext').disabled = sel >= days.length - 1; }
-function view(move) { $('bigbtn').setAttribute('aria-label', big ? 'Réduire la carte' : 'Carte en grand'); $('bigbtn').title = big ? 'Réduire la carte' : 'Carte en grand';
+function view(move) { queueMicrotask(remember); const lbl = wide ? 'Revenir à l\'étape' : 'Tout le parcours'; $('fit').setAttribute('aria-label', lbl); $('fit').title = lbl; $('fit').setAttribute('aria-pressed', wide); $('bigbtn').setAttribute('aria-label', big ? 'Réduire la carte' : 'Carte en grand'); $('bigbtn').title = big ? 'Réduire la carte' : 'Carte en grand';
   const a = $('app'), v = tab === 'plan' ? (mapOpen ? 'carte' : 'carnet') : tab === 'day' && sel >= 0 ? (big ? 'grande' : full ? 'fiche' : 'etape') : tab === 'food' ? 'autre' : 'page', changed = a.dataset.view !== v; a.dataset.view = v;
-  $('mapbtn').textContent = mapOpen ? 'Masquer la carte' : 'Voir la carte'; mapBar(); if (map) map.resize(); drawProfile(); drawMini(); if (changed && v !== 'fiche' && innerWidth < 900) scrollTo(0, 0); if (move) fit(); }
-function show(t, focus) { if (t !== 'day') big = false; const f = (tab === 'food') !== (t === 'food'); tab = t; if (f) drawMarkers(); for (const k in PANES) { const b = $('t-' + k); b.setAttribute('aria-selected', k === t); b.tabIndex = k === t ? 0 : -1; $('p-' + k).hidden = k !== t; } PANES[t](); view(); if (focus) $('t-' + t).focus(); }
+  $('mapbtn').textContent = mapOpen ? 'Masquer la carte' : 'Voir la carte'; mapBar(); if (map) map.resize(); drawProfile(); drawMini(); if (changed && v !== 'fiche' && innerWidth < 900) scrollTo(0, v === 'carnet' ? carnetY : 0); if (move) fit(); }
+function show(t, focus) { const f = (tab === 'food') !== (t === 'food'); tab = t; if (f) drawMarkers(); for (const k in PANES) { const b = $('t-' + k); b.setAttribute('aria-selected', k === t); b.tabIndex = k === t ? 0 : -1; $('p-' + k).hidden = k !== t; } PANES[t](); view(); if (focus) $('t-' + t).focus(); }
 for (const k in PANES) $('t-' + k).onclick = () => show(k);
 document.querySelector('nav').onkeydown = e => { const K = Object.keys(PANES), i = K.indexOf(tab), d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) show(K[(i + d + K.length) % K.length], true); };
-function select(i, stay) { if (i === sel && stay) return; if (i !== sel) full = false; if (i < 0) mapOpen = false; sel = i; restyle(); drawMarkers(); curKm = null; if (cursor) cursor.remove(); ptxt(); drawProfile(); show(i < 0 && tab === 'day' ? 'plan' : i < 0 ? tab : 'day'); if (!stay) fit(); else if (map) map.resize(); }
+function select(i, stay) { if (i === sel && stay) return; if (sel < 0) { full = big = false; if (tab === 'plan') carnetY = scrollY; } if (i !== sel) wide = false; if (i < 0) mapOpen = false; sel = i; restyle(); drawMarkers(); curKm = null; if (cursor) cursor.remove(); ptxt(); drawProfile(); show(i < 0 && tab === 'day' ? 'plan' : i < 0 ? tab : 'day'); if (!stay) fit(); else if (map) map.resize(); }
 function refresh(route) { if (route) rebuildRoute(); compute(); save(); paintMap(); drawMarkers(); curKm = null; ptxt(); drawProfile(); renderPlan(); if (tab !== 'plan') PANES[tab](); offUI(); official(); }
+
+/* ---------- historique des écrans ---------- */
+const screenNow = () => ({ tab, sel, big, full, wide, mapOpen });
+const same = (a, b) => !!a && Object.keys(b).every(k => a[k] === b[k]);
+function remember() { const s = screenNow(); if (!same(history.state, s)) history[history.state?.tab ? 'pushState' : 'replaceState'](s, ''); }
+addEventListener('popstate', e => { const s = e.state; if (!s || !PANES[s.tab]) return;
+  select(s.sel < days.length ? s.sel : -1); ({ big, full, wide, mapOpen } = s); show(s.tab); fit(); });
 
 $('side').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const x = b.dataset;
   if (x.step !== undefined) { const f = full; select(+x.step); if (f) { full = true; renderDay(); view(); } } else if (x.full !== undefined) { full = !full; renderDay(); view(true); if (full && innerWidth < 900) document.querySelector('[data-full]').scrollIntoView(); } else if (x.map !== undefined) { mapOpen = !mapOpen; view(true); } else if (x.day !== undefined) select(+x.day); else if (x.plan) setNights(D.plans[+x.plan].nights); else if (x.bal) setNights(C.balance(R, ST, +x.bal, S.gite).map(i => ST[i].n)); else if (x.gpx) xgpx(+x.gpx); else if (x.add) addNight(x.add); else if (x.fly) { const [lon, lat] = x.fly.split(',').map(Number); if (map) map.easeTo({ center: [lon, lat], zoom: 12 }); if (innerWidth < 900) scrollTo({ top: 0, behavior: 'smooth' }); } else if (x.log) { const d = $('ld').value, a = $('la').value, p = Math.max(0, parseFloat($('lp').value) || 0); if (!d || !a) return toast('Indique le départ et l\'arrivée.'); const o = { d, a, p }; if (realOf(o) < .5 || realOf(o) > 20) return toast('Ces heures ne donnent pas un temps de marche plausible.'); S.log[x.log] = o; refresh(); } else if (x.unlog) { delete S.log[x.unlog]; refresh(); } else if (x.fav) { mine(mine().filter((f, i) => i !== +x.fav)); renderFood(); drawMarkers(); } });
@@ -433,8 +440,8 @@ $('marks').setAttribute('aria-pressed', S.marks); $('marks').onclick = () => { S
 $('adapt').checked = S.adapt; $('adapt').onchange = () => { S.adapt = $('adapt').checked; refresh(); };
 $('parc').onclick = () => { S.ry = 'parc'; S.slow = 0; applyRef(); fillTools(); refresh(); };
 $('d3').onclick = () => { if (!map) return; d3 = !d3; $('d3').setAttribute('aria-pressed', d3); loadBase(); map.easeTo({ pitch: d3 ? 62 : 0, bearing: d3 ? map.getBearing() : 0 }); };
-$('fit').onclick = () => { if (sel < 0) return fit(); const wasBig = big; select(-1); if (wasBig) { mapOpen = true; view(true); } };
-$('bigbtn').onclick = () => { big = !big; view(true); }; $('mback').onclick = () => { big = false; view(true); };
+$('fit').onclick = () => { if (sel < 0) return fit(); wide = !wide; view(true); };
+$('bigbtn').onclick = () => { big = !big; wide = false; view(true); }; $('mback').onclick = () => { big = wide = false; view(true); };
 $('mprev').onclick = () => select(sel - 1); $('mnext').onclick = () => select(sel + 1);
 
 $('title').textContent = D.title; $('src').textContent = D.sources;

@@ -138,3 +138,4 @@ details{margin:10px 0}summary{font-weight:600;padding:6px 0}.li{display:grid;gri
 .ctl .ib{width:31px;height:31px;border-radius:6px;font-size:12px}.ctl .ib::after{content:"";position:absolute;inset:-3px -8px -2px}.ctl label.ib::after{display:none}.ctl .ico{width:18px;height:18px}
 @media(max-width:899px){[data-view] .ctl{top:148px}
  [data-view=etape] .maplibregl-ctrl-top-right .maplibregl-ctrl-group:first-child{display:none}[data-view=etape] .ctl{top:46px}}
+.ctl #fit .ico.retour,.ctl #fit[aria-pressed=true] .ico.tout{display:none}.ctl #fit[aria-pressed=true] .ico.retour{display:block}
