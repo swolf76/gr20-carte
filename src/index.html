@@ -12,11 +12,13 @@
   <main>
     <div id="map"></div>
     <div class="ctl" role="group" aria-label="Fond de carte">
-      <label class="sr" for="base">Fond de carte</label><select id="base"></select>
-      <button id="d3" aria-pressed="false">Relief 3D</button>
-      <button id="fit">Tout voir</button>
-      <button id="marks" aria-pressed="true">Eau et sorties</button>
+      <label class="ib" title="Fond de carte"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5zM2 13l10 5 10-5"/></svg><select id="base" aria-label="Fond de carte"></select></label>
+      <button id="d3" class="ib" aria-pressed="false" aria-label="Relief 3D" title="Relief 3D">3D</button>
+      <button id="fit" class="ib" aria-label="Tout voir" title="Tout voir"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><circle cx="12" cy="12" r="3"/></svg></button>
+      <button id="marks" class="ib" aria-pressed="true" aria-label="Eau et sorties de secours" title="Eau et sorties de secours"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4.5 6 7.7 6 11a6 6 0 0 1-12 0c0-3.3 3-6.5 6-11z"/></svg></button>
+      <button id="bigbtn" class="ib" aria-label="Carte en grand" title="Carte en grand"><svg class="ico plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg><svg class="ico moins" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 11h-6V5M13 11l7-7M5 13h6v6M11 13l-7 7"/></svg></button>
     </div>
+    <div id="mbar"><button id="mprev" aria-label="Jour précédent sur la carte">‹</button><div id="mtxt"></div><button id="mnext" aria-label="Jour suivant sur la carte">›</button><button id="mback" class="main">Détails</button></div>
     <p id="toast" role="status" hidden></p>
   </main>
   <div class="split h" id="sh" role="separator" aria-orientation="horizontal" tabindex="0" aria-label="Hauteur du profil"></div>
@@ -29,40 +31,31 @@
     <header><h1 id="title"></h1><p id="sum"></p>
       <button id="afold" class="mini" aria-expanded="true">Replier</button></header>
     <nav role="tablist" aria-label="Rubriques">
-      <button role="tab" id="t-plan" aria-controls="p-plan">Carnet</button><button role="tab" id="t-day" aria-controls="p-day">Étape</button><button role="tab" id="t-wx" aria-controls="p-wx">Météo</button><button role="tab" id="t-food" aria-controls="p-food">Tables</button><button role="tab" id="t-book" aria-controls="p-book">Pratique</button><button role="tab" id="t-tools" aria-controls="p-tools">Outils</button>
+      <button role="tab" id="t-plan" aria-controls="p-plan">Carnet</button><button role="tab" id="t-day" aria-controls="p-day">Étape</button><button role="tab" id="t-wx" aria-controls="p-wx">Météo</button><button role="tab" id="t-food" aria-controls="p-food">Tables</button><button role="tab" id="t-book" aria-controls="p-book">Pratique</button><button role="tab" id="t-tools" aria-controls="p-tools">Réglages</button>
     </nav>
     <div class="body">
       <section role="tabpanel" id="p-plan" aria-labelledby="t-plan">
         <div class="carnet-top"><button id="mapbtn" data-map>Voir la carte</button></div>
         <div id="days"></div>
-        <h2>Changer le découpage</h2>
-        <div class="row" id="plans"></div>
-        <div id="cmp"></div>
-        <label class="ck"><input type="checkbox" id="gite"> Autoriser aussi les hôtels et gîtes : Asco, Vergio, Vizzavona, cols de Verde et de Bavella</label>
-        <h2>Variantes</h2>
-        <div id="vars"></div>
       </section>
       <section role="tabpanel" id="p-day" aria-labelledby="t-day"></section>
       <section role="tabpanel" id="p-wx" aria-labelledby="t-wx"></section>
       <section role="tabpanel" id="p-food" aria-labelledby="t-food"></section>
       <section role="tabpanel" id="p-book" aria-labelledby="t-book"></section>
       <section role="tabpanel" id="p-tools" aria-labelledby="t-tools">
-        <h2>Emporter le plan</h2>
-        <div class="row"><button id="xgpx">GPX complet</button><button id="xpdf">Roadbook PDF</button><button id="xtxt">Copier le plan</button><button id="xlink">Copier le lien</button></div>
-        <h2>Montre Garmin</h2>
-        <div class="row"><button id="xzip" class="main">Toutes les étapes (zip)</button></div>
-        <p class="hint">Un fichier GPX par jour, avec refuges et points hauts posés sur la trace.</p>
-        <details><summary>Les charger dans la montre</summary><ol><li>Sur ordinateur : connect.garmin.com, Entraînement et planification, Parcours, Importer. Choisis un GPX, type Randonnée.</li><li>Ouvre le parcours, puis Envoyer vers l'appareil. Synchronise la montre.</li><li>Sur téléphone : onglet Jour, « Envoyer ce jour vers la montre », puis ouvre le fichier avec Garmin Connect.</li><li>Par câble : copie les GPX dans le dossier GARMIN/NewFiles de la montre.</li></ol></details>
-        <h2>Hors connexion</h2><div id="off"></div>
+        <h2>Mon périple</h2>
+        <div class="grid">
+          <label>Date de départ (jour 1)<input id="date" type="date"></label>
+          <label>Heure de départ<input id="start" type="time"></label>
+          <label>Pauses, h/jour<input id="pause" type="number" min="0" max="6" step="0.25" inputmode="decimal"></label>
+        </div>
+        <p class="hint">La date sert à la météo, aux heures de soleil et aux réservations. Sans date, la météo part de demain.</p>
         <h2>Rythme et objectifs</h2>
         <div class="grid">
           <label>Rythme<select id="ry"><option value="parc">Durées du Parc</option><option value="pru">Prudent</option><option value="std">Standard</option><option value="sou">Soutenu</option><option value="perso">Personnalisé</option></select></label>
           <label id="slowb">Plus lent de, en %<input id="slow" type="number" min="0" max="200" step="5" inputmode="numeric"></label><label>Plat, km/h<input id="hs" type="number" min="1" max="10" step="0.1" inputmode="decimal"></label>
           <label>Montée, m/h<input id="vu" type="number" min="100" max="1500" step="10" inputmode="numeric"></label>
           <label>Descente, m/h<input id="vd" type="number" min="100" max="2000" step="10" inputmode="numeric"></label>
-          <label>Date du jour 1<input id="date" type="date"></label>
-          <label>Heure de départ<input id="start" type="time"></label>
-          <label>Pauses, h/jour<input id="pause" type="number" min="0" max="6" step="0.25" inputmode="decimal"></label>
           <label>Objectif, km/jour<input id="obj" type="number" min="5" max="60" inputmode="numeric"></label>
           <label>Plafond d'effort<input id="cap" type="number" min="10" max="100" inputmode="numeric"></label>
         </div>
@@ -70,6 +63,19 @@
         <details><summary>Caler sur une sortie réelle</summary>
           <div class="grid"><label>Distance, km<input id="ckm" type="number" step="0.1" inputmode="decimal"></label><label>D+, m<input id="cup" type="number" inputmode="numeric"></label><label>D−, m<input id="cdn" type="number" inputmode="numeric"></label><label>Durée sans pause<input id="ctm" placeholder="5:30"></label></div>
           <button id="cok">Caler mes vitesses</button> <span id="cmsg" class="hint" role="status"></span></details>
+        <h2>Découpage des étapes</h2>
+        <div class="row" id="plans"></div>
+        <div id="cmp"></div>
+        <label class="ck"><input type="checkbox" id="gite"> Autoriser aussi les hôtels et gîtes : Asco, Vergio, Vizzavona, cols de Verde et de Bavella</label>
+        <h2>Variantes du parcours</h2>
+        <div id="vars"></div>
+        <h2>Hors connexion</h2><div id="off"></div>
+        <h2>Montre Garmin</h2>
+        <div class="row"><button id="xzip" class="main">Toutes les étapes (zip)</button></div>
+        <p class="hint">Un fichier GPX par jour, avec refuges et points hauts posés sur la trace.</p>
+        <details><summary>Les charger dans la montre</summary><ol><li>Sur ordinateur : connect.garmin.com, Entraînement et planification, Parcours, Importer. Choisis un GPX, type Randonnée.</li><li>Ouvre le parcours, puis Envoyer vers l'appareil. Synchronise la montre.</li><li>Sur téléphone : onglet Étape, « Envoyer ce jour vers la montre », puis ouvre le fichier avec Garmin Connect.</li><li>Par câble : copie les GPX dans le dossier GARMIN/NewFiles de la montre.</li></ol></details>
+        <h2>Emporter le plan</h2>
+        <div class="row"><button id="xgpx">GPX complet</button><button id="xpdf">Roadbook PDF</button><button id="xtxt">Copier le plan</button><button id="xlink">Copier le lien</button></div>
         <h2>Sauvegarde</h2>
         <p class="hint">Plan, notes et réservations restent dans ce navigateur. Ce fichier les transfère vers un autre appareil.</p>
         <div class="row"><button id="bout">Enregistrer</button><label class="btn">Restaurer<input type="file" id="bin" accept=".json,application/json" class="sr"></label></div>

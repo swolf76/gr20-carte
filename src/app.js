@@ -85,7 +85,7 @@ function overlay(st) {
 }
 async function loadBase() { if (!map) return; const t = ++styleToken, st = await baseStyle(S.base); if (t !== styleToken) return; map.setStyle(overlay(st), { diff: false }); }
 function bounds(a, b) { const x = new maplibregl.LngLatBounds(); for (let i = a; i <= b; i++) x.extend([R.pts[i][0], R.pts[i][1]]); return x; }
-const pad = () => { const h = map.getContainer().clientHeight; return { top: Math.min(document.querySelector('.ctl').offsetHeight + 34, h * .32), bottom: Math.min(40, h * .12), left: 40, right: Math.min(110, map.getContainer().clientWidth * .2) }; };
+const pad = () => { const h = map.getContainer().clientHeight; return { top: Math.min(34, h * .12), bottom: innerWidth < 900 && $('app').dataset.view === 'grande' ? 110 : Math.min(40, h * .12), left: 40, right: Math.max(52, Math.min(110, map.getContainer().clientWidth * .2)) }; };
 function fit() { if (!map) return; const d = days[sel]; map.fitBounds(d ? bounds(d.i0, d.i1) : bounds(0, R.pts.length - 1), { padding: pad(), duration: matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 700, bearing: map.getBearing(), pitch: map.getPitch() }); }
 function mk(cls, html, p, opt) { const e = document.createElement(opt && opt.btn ? 'button' : 'div'); e.className = cls; e.innerHTML = html; const m = new maplibregl.Marker(Object.assign({ element: e, anchor: 'center' }, opt && opt.m)).setLngLat([p[0], p[1]]).addTo(map); markers.push(m); return e; }
 function popup(i) {
@@ -112,7 +112,7 @@ function paintMap() { if (!map || !map.getLayer('j-trace')) return; map.getSourc
 function restyle() { if (!map || !map.getLayer('j-trace')) return; map.setPaintProperty('j-trace', 'line-opacity', dim(1, .35)); map.setPaintProperty('j-bord', 'line-opacity', dim(.9, .3)); }
 function initMap() {
   try {
-    map = new maplibregl.Map({ container: 'map', style: overlay(EMPTY()), bounds: bounds(0, R.pts.length - 1), fitBoundsOptions: { padding: { top: document.querySelector('.ctl').offsetHeight + 34, bottom: 34, left: 40, right: 60 } }, maxPitch: 75, maxZoom: 17.5, attributionControl: { compact: true }, locale: { 'NavigationControl.ZoomIn': 'Zoomer', 'NavigationControl.ZoomOut': 'Dézoomer', 'NavigationControl.ResetBearing': 'Remettre le nord en haut', 'GeolocateControl.FindMyLocation': 'Ma position', 'GeolocateControl.LocationNotAvailable': 'Position indisponible', 'Popup.Close': 'Fermer' } });
+    map = new maplibregl.Map({ container: 'map', style: overlay(EMPTY()), bounds: bounds(0, R.pts.length - 1), fitBoundsOptions: { padding: { top: 34, bottom: 34, left: 40, right: 60 } }, maxPitch: 75, maxZoom: 17.5, attributionControl: { compact: true }, locale: { 'NavigationControl.ZoomIn': 'Zoomer', 'NavigationControl.ZoomOut': 'Dézoomer', 'NavigationControl.ResetBearing': 'Remettre le nord en haut', 'GeolocateControl.FindMyLocation': 'Ma position', 'GeolocateControl.LocationNotAvailable': 'Position indisponible', 'Popup.Close': 'Fermer' } });
   } catch (e) { map = null; toast('La carte a besoin de WebGL, absent ou désactivé dans ce navigateur. Le plan reste utilisable.'); return; }
   map.addControl(new maplibregl.NavigationControl({ visualizePitch: true })); map.addControl(new maplibregl.ScaleControl({}), 'bottom-right');
   const g = new maplibregl.GeolocateControl({ positionOptions: { enableHighAccuracy: true }, trackUserLocation: true, showAccuracyCircle: true }); map.addControl(g);
@@ -131,20 +131,23 @@ function initMap() {
 /* ---------- repères de pente sur le profil ---------- */
 function slopesOf(i) { const d = days[i]; return C.slopes(R.pts, d.i0, d.i1).map(q => { const c = C.climb(R.pts, q.i0, q.i1), up = q.d > 0; return { up, km: q.km, m: up ? c[0] : c[1], t: C.hours(q.km, c[0], c[1], speeds()) * d.f, from: R.pts[q.i0], at: R.pts[q.i0][3] - d.k0 }; }); }
 const about = h => { const m = Math.max(5, Math.round(h * 12) * 5); return m < 60 ? m + ' min' : hm(m / 60); };
-/* Une étiquette au pied de chaque côte et en haut de chaque descente, les plus grosses d'abord ; celles qui se chevaucheraient sont omises. */
-function labels(x, i, X, Y, box) { const done = []; x.save(); x.font = '600 11px system-ui,sans-serif'; x.textAlign = 'left'; x.textBaseline = 'middle';
-  for (const q of slopesOf(i).sort((a, b) => b.m - a.m)) { const A = `${q.up ? '↗ +' : '↘ −'}${n0(Math.round(q.m / 10) * 10)} m`, B = `${n1(q.km)} km · ${about(q.t)}`, w = Math.max(x.measureText(A).width, x.measureText(B).width) + 12, h = 30, px = X(q.from[3]), py = Y(q.from[2]);
-    const lx = Math.max(box.l, Math.min(box.r - w, px - (q.up ? 4 : w / 2))), clamp = v => Math.max(box.t, Math.min(box.b - h, v));
-    const ly = (q.up ? [py + 9, py - h - 9, box.b - h, box.t] : [py - h - 9, py + 9, box.t, box.b - h]).map(clamp).find(v => !done.some(o => lx < o[0] + o[2] + 3 && lx + w + 3 > o[0] && v < o[1] + h + 2 && v + h + 2 > o[1]) && !(px > lx - 3 && px < lx + w + 3 && py > v - 3 && py < v + h + 3));
-    if (ly === undefined) continue; done.push([lx, ly, w]);
-    x.fillStyle = '#21272a'; x.globalAlpha = .94; x.fillRect(lx, ly, w, h); x.globalAlpha = 1; x.fillStyle = q.up ? '#ffd166' : '#9fd3ff'; x.fillText(A, lx + 6, ly + 9); x.fillStyle = '#f4f5f2'; x.fillText(B, lx + 6, ly + 21);
-    x.beginPath(); x.arc(px, py, 3.5, 0, 7); x.fillStyle = q.up ? '#ffd166' : '#9fd3ff'; x.fill(); }
+/* Bandeau sous le profil : une case par côte ou descente, aussi large qu'elle. Le tracé reste libre. */
+const BAND = 46;
+function labels(x, i, X, Y, y) { x.save(); x.textAlign = 'center'; x.textBaseline = 'middle';
+  const d = days[i];
+  for (const q of slopesOf(i)) { const k0 = q.from[3], a = X(k0), b = X(k0 + q.km), w = b - a, c = q.up ? '#ffd166' : '#9fd3ff', m = (a + b) / 2;
+    x.fillStyle = c; x.globalAlpha = .13; x.fillRect(a + 1, y, Math.max(0, w - 2), BAND); x.globalAlpha = 1; x.fillRect(a + 1, y, Math.max(0, w - 2), 2);
+    x.beginPath(); x.arc(a, Y(q.from[2]), 2.5, 0, 7); x.fill();
+    const fit = t => x.measureText(t).width <= w - 4, up = `${q.up ? '+' : '−'}${n0(Math.round(q.m / 10) * 10)} m`;
+    x.font = '600 11px system-ui,sans-serif'; const A = fit(up) ? up : fit(up.slice(0, -2)) ? up.slice(0, -2) : ''; if (!A) { const g = q.up ? '↗' : '↘'; if (fit(g)) x.fillText(g, m, y + 13); continue; }
+    x.fillText(A, m, y + 12); x.font = '11px system-ui,sans-serif'; x.fillStyle = '#f4f5f2';
+    [`${n1(q.km)} km`, about(q.t)].forEach((t, n) => { if (fit(t)) x.fillText(t, m, y + 25 + n * 13); }); }
   x.restore(); }
 function drawMini() { const c = $('mini'); if (!c || sel < 0) return; const W = c.clientWidth, H = c.clientHeight; if (W < 50 || H < 40) return; const r = devicePixelRatio || 1; c.width = W * r; c.height = H * r; const x = c.getContext('2d'); x.scale(r, r);
   const d = days[sel], P = R.pts.slice(d.i0, d.i1 + 1); let lo = 1e9, hi = 0; for (const p of P) { lo = Math.min(lo, p[2]); hi = Math.max(hi, p[2]); }
-  const X = k => 4 + (W - 8) * (k - d.k0) / (d.k1 - d.k0), Y = e => 34 + (H - 70) * (1 - (e - lo) / (hi - lo || 1));
-  x.beginPath(); P.forEach((p, k) => k ? x.lineTo(X(p[3]), Y(p[2])) : x.moveTo(X(p[3]), Y(p[2]))); x.strokeStyle = '#ffd166'; x.lineWidth = 2; x.lineJoin = 'round'; x.stroke(); x.lineTo(X(d.k1), H); x.lineTo(X(d.k0), H); x.fillStyle = '#ffd166'; x.globalAlpha = .14; x.fill(); x.globalAlpha = 1;
-  labels(x, sel, X, Y, { l: 0, r: W, t: 0, b: H }); }
+  const base = H - BAND - 3, X = k => 4 + (W - 8) * (k - d.k0) / (d.k1 - d.k0), Y = e => 6 + (base - 10) * (1 - (e - lo) / (hi - lo || 1));
+  x.beginPath(); P.forEach((p, k) => k ? x.lineTo(X(p[3]), Y(p[2])) : x.moveTo(X(p[3]), Y(p[2]))); x.strokeStyle = '#ffd166'; x.lineWidth = 2; x.lineJoin = 'round'; x.stroke(); x.lineTo(X(d.k1), base); x.lineTo(X(d.k0), base); x.fillStyle = '#ffd166'; x.globalAlpha = .14; x.fill(); x.globalAlpha = 1;
+  labels(x, sel, X, Y, H - BAND); }
 
 /* ---------- profil : fond dessiné une fois, curseur sur un second canevas ---------- */
 let G = null, curKm = null;
@@ -154,7 +157,7 @@ function drawProfile() {
   const W = $('cw').clientWidth, H = $('cw').clientHeight; if (W < 50 || H < 40) { G = null; return; }
   const d = days[sel], a = d ? d.k0 : 0, b = d ? d.k1 : R.pts[R.pts.length - 1][3], P = R.pts.slice(d ? d.i0 : 0, (d ? d.i1 : R.pts.length - 1) + 1);
   let lo = 1e9, hi = 0; for (const p of P) { lo = Math.min(lo, p[2]); hi = Math.max(hi, p[2]); }
-  const y0 = d ? Math.floor(lo / 100) * 100 : 0, y1 = Math.ceil((hi + (hi - y0) * .06) / 100) * 100, l = 54, r = 14, t = 20, u = 20;
+  const y0 = d ? Math.floor(lo / 100) * 100 : 0, y1 = Math.ceil((hi + (hi - y0) * .06) / 100) * 100, l = 54, r = 14, t = 20, u = d ? BAND + 24 : 20;
   const X = k => l + (W - l - r) * (k - a) / (b - a), Y = e => t + (H - t - u) * (1 - (e - y0) / (y1 - y0)); G = { X, Y, a, b, l, r, t, H, W, u };
   const x = ctx($('c0')), ink = color('--ink'), mut = color('--mut'), line = color('--line'); x.clearRect(0, 0, W, H); x.textBaseline = 'middle';
   const st = [100, 200, 500, 1000].find(s => (y1 - y0) / s <= Math.max(2, (H - t - u) / 26)) || 1000; x.strokeStyle = line; x.fillStyle = mut; x.textAlign = 'right';
@@ -162,7 +165,7 @@ function drawProfile() {
   days.forEach((q, i) => { if (d && i !== sel) return; const s = R.pts.slice(q.i0, q.i1 + 1); x.beginPath(); s.forEach((p, k) => k ? x.lineTo(X(p[3]), Y(p[2])) : x.moveTo(X(p[3]), Y(p[2]))); x.strokeStyle = x.fillStyle = col(i); x.lineWidth = 2; x.lineJoin = 'round'; x.stroke(); x.lineTo(X(q.k1), Y(y0)); x.lineTo(X(q.k0), Y(y0)); x.globalAlpha = .2; x.fill(); x.globalAlpha = 1;
     if (!d) { x.textAlign = 'center'; x.fillStyle = ink; x.fillText('J' + (i + 1), (X(q.k0) + X(q.k1)) / 2, 9); if (i) { x.strokeStyle = line; x.lineWidth = 1; x.beginPath(); x.moveTo(X(q.k0), 4); x.lineTo(X(q.k0), H - u); x.stroke(); } } });
   if (d) { let end = -1e9; for (let i = d.a; i <= d.b; i++) { const k = R.pts[R.at[i]][3], px = X(k), w = x.measureText(ST[i].n).width; x.strokeStyle = mut; x.lineWidth = 1; x.setLineDash([3, 3]); x.beginPath(); x.moveTo(px, 16); x.lineTo(px, H - u); x.stroke(); x.setLineDash([]); const s = Math.max(l, Math.min(W - r - w, px - w / 2)); if (s < end + 8 && i !== d.b) continue; if (s < end + 8) continue; x.fillStyle = ink; x.textAlign = 'left'; x.fillText(ST[i].n, s, 8); end = s + w; } }
-  if (d) labels(x, sel, X, Y, { l, r: W - r, t: 18, b: H - u });
+  if (d) labels(x, sel, X, Y, H - u + 3);
   x.fillStyle = mut; x.textAlign = 'center'; const len = b - a, ks = [1, 2, 5, 10, 20, 25, 50].find(s => (W - l - r) / (len / s) > 52) || 50; for (let k = 0; k <= len; k += ks) x.fillText(k + (k ? '' : ' km'), X(a + k), H - 9);
   drawCursor();
 }
@@ -203,7 +206,7 @@ function contact(n) {
 const rsvSel = n => `<select data-rsv="${esc(n)}" aria-label="Réservation ${esc(n)}">${Object.keys(RSV).map(k => `<option value="${k}"${rsv(n) === k ? ' selected' : ''}>${RSV[k]}</option>`).join('')}</select>`;
 function dayInfo(i) { const d = days[i], P = R.pts.slice(d.i0, d.i1 + 1); let hi = P[0], lo = P[0]; for (const p of P) { if (p[2] > hi[2]) hi = p; if (p[2] < lo[2]) lo = p; } const mid = []; for (let k = d.a; k <= d.b; k++) { const s = C.seg(R, d.a, k, speeds()); mid.push({ n: ST[k].n, ele: ST[k].ele, km: s.km, t: s.t * d.f }); } return { d, hi, lo, mid }; }
 /* Résumé d'abord ; tout le détail à la demande. */
-let full = false, mapOpen = false;
+let full = false, mapOpen = false, big = false;
 function chips(d) { const W = R.water.filter(w => w.km >= d.k0 - .1 && w.km <= d.k1 + .1), at = []; for (let k = d.a; k <= d.b; k++) at.push(R.pts[R.at[k]][3]); const dry = C.dry(W.filter(w => !w.i).map(w => w.km).concat(at), d.k0, d.k1), X = R.exits.filter(x => x.km >= d.k0 + .5 && x.km <= d.k1 - .5), n = ST[d.b].n, c = [];
   c.push(`<span class="chip eau">${W.length} source${W.length > 1 ? 's' : ''} · ${n1(dry.len)} km sans eau</span>`); c.push(`<span class="chip">${X.length ? 'Sortie en route : ' + X.map(x => esc(x.to)).join(', ') : 'Pas de sortie en cours d\'étape'}</span>`);
   if (d.b !== LAST) c.push(`<span class="chip">Nuit : ${rsv(n) ? RSV[rsv(n)].toLowerCase() : 'à réserver'}</span>`); if (/^Pas de dortoir/.test(D.contacts[n]?.note || '')) c.push('<span class="chip bad">Pas de dortoir</span>'); return `<div class="chips">${c.join('')}</div>`; }
@@ -245,30 +248,31 @@ const store = k => { try { return JSON.parse(get(k)); } catch (e) { return null;
 /* Réponse gardée une heure, et réutilisée hors connexion avec sa date. */
 async function wxGet(key, url, max) { const old = store('wx:' + key); if (old && old.u === url && Date.now() - old.t < max) return old; try { const r = await fetch(url); if (!r.ok) throw 0; const j = await r.json(), o = { u: url, t: Date.now(), d: Array.isArray(j) ? j : [j] }; put('wx:' + key, JSON.stringify(o)); return o; } catch (e) { if (old && old.u === url) return Object.assign({ stale: 1 }, old); throw e; } }
 const highOf = i => { const q = dayInfo(i).hi; return { lon: q[0], lat: q[1], ele: q[2], km: q[3] }; };
-const inRange = () => S.date ? days.map((d, i) => i).filter(i => { const g = gap(C.addDays(S.date, i)); return g >= 0 && g <= 15; }) : [];
-async function trekWx() { const I = inRange(); if (!I.length) return null; const P = []; for (const i of I) P.push(ST[days[i].b], highOf(i)); const o = await wxGet('trek', FC + loc(P) + `&${DAILY}&${HOURLY}&start_date=${C.addDays(S.date, I[0])}&end_date=${C.addDays(S.date, I[I.length - 1])}`, 36e5), out = {};
-  I.forEach((i, k) => { const day = C.addDays(S.date, i), pick = x => { const j = x.daily.time.indexOf(day), g = f => x.daily[f] ? x.daily[f][j] : null; return { code: g('weather_code'), max: g('temperature_2m_max'), min: g('temperature_2m_min'), mm: g('precipitation_sum'), pr: g('precipitation_probability_max'), gust: g('wind_gusts_10m_max'), h: x.hourly.time.map((t, q) => ({ t, c: x.hourly.weather_code[q], T: x.hourly.temperature_2m[q], p: x.hourly.precipitation_probability[q], g: x.hourly.wind_gusts_10m[q] })).filter(q => q.t.slice(0, 10) === day) }; }; out[i] = { night: pick(o.d[2 * k]), high: pick(o.d[2 * k + 1]) }; }); return { out, t: o.t, stale: o.stale }; }
+const d1 = () => S.date || C.addDays(today(), 1);
+const inRange = () => d1() ? days.map((d, i) => i).filter(i => { const g = gap(C.addDays(d1(), i)); return g >= 0 && g <= 15; }) : [];
+async function trekWx() { const I = inRange(); if (!I.length) return null; const P = []; for (const i of I) P.push(ST[days[i].b], highOf(i)); const o = await wxGet('trek', FC + loc(P) + `&${DAILY}&${HOURLY}&start_date=${C.addDays(d1(), I[0])}&end_date=${C.addDays(d1(), I[I.length - 1])}`, 36e5), out = {};
+  I.forEach((i, k) => { const day = C.addDays(d1(), i), pick = x => { const j = x.daily.time.indexOf(day), g = f => x.daily[f] ? x.daily[f][j] : null; return { code: g('weather_code'), max: g('temperature_2m_max'), min: g('temperature_2m_min'), mm: g('precipitation_sum'), pr: g('precipitation_probability_max'), gust: g('wind_gusts_10m_max'), h: x.hourly.time.map((t, q) => ({ t, c: x.hourly.weather_code[q], T: x.hourly.temperature_2m[q], p: x.hourly.precipitation_probability[q], g: x.hourly.wind_gusts_10m[q] })).filter(q => q.t.slice(0, 10) === day) }; }; out[i] = { night: pick(o.d[2 * k]), high: pick(o.d[2 * k + 1]) }; }); return { out, t: o.t, stale: o.stale }; }
 function highTime(i) { const d = days[i], h = highOf(i), j = R.pts.findIndex(p => p[3] >= h.km), c = C.climb(R.pts, d.i0, j); return startH(i) + C.hours(h.km - d.k0, c[0], c[1], speeds()) * d.f; }
 function alerts(w, i) { const a = [], hr = x => +x.t.slice(11, 13), st = w.high.h.find(x => x.c >= 95 && hr(x) >= 6), H = highTime(i); if (st) a.push(`Orage prévu dès ${hr(st)} h au point haut, où tu passes vers ${hm(H)}.`); if (w.high.gust >= 60) a.push(`Rafales de ${n0(w.high.gust)} km/h au point haut.`); if (w.high.mm >= 10) a.push(`${n0(w.high.mm)} mm de pluie.`); if (w.high.h.some(x => C.wxKind(x.c) === 'snow')) a.push('Neige possible en altitude.'); return a; }
 const deg = x => x == null ? '?' : Math.round(x) + '°', when = o => `Prévision Open-Meteo du ${new Date(o.t).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}${o.stale ? ', hors connexion' : ''}.`;
 function strip(h) { return '<div class="strip">' + h.filter(x => { const q = +x.t.slice(11, 13); return q >= 6 && q <= 21 && q % 3 === 0; }).map(x => `<div><small>${+x.t.slice(11, 13)} h</small>${ico(x.c)}<b>${deg(x.T)}</b><small>${x.p == null ? '' : x.p + ' %'}</small><small>${n0(x.g)} km/h</small></div>`).join('') + '</div>'; }
 let wxN = 0;
 async function wxDay() { const n = ++wxN, i = sel, e = $('wxday'); if (!e || !inRange().includes(i)) return; e.innerHTML = '<p class="hint">Météo en cours de chargement.</p>'; try { const o = await trekWx(); if (n !== wxN || !$('wxday')) return; const w = o.out[i], a = alerts(w, i); $('wxday').innerHTML = `<h2>Météo au point haut</h2>${strip(w.high.h)}${a.map(x => `<p class="t-bad">${x}</p>`).join('')}<p class="hint">Nuit à ${esc(ST[days[i].b].n)} : ${deg(w.night.min)}. ${when(o)}</p>`; } catch (x) { if (n === wxN && $('wxday')) $('wxday').innerHTML = '<p class="hint">Météo indisponible.</p>'; } }
-async function climate() { const P = days.slice(0, -1).map(d => ST[d.b]).concat(ST[LAST]), md = i => { const x = C.addDays(S.date, i); return [+x.slice(5, 7), +x.slice(8, 10)]; }, a = C.addDays(S.date, -3), b = C.addDays(S.date, days.length + 2), key = 'norm:' + a + P.map(p => p.n).join();
+async function climate() { const P = days.slice(0, -1).map(d => ST[d.b]).concat(ST[LAST]), md = i => { const x = C.addDays(d1(), i); return [+x.slice(5, 7), +x.slice(8, 10)]; }, a = C.addDays(d1(), -3), b = C.addDays(d1(), days.length + 2), key = 'norm:' + a + P.map(p => p.n).join();
   const old = store(key); if (old) return old; const Y = +today().slice(0, 4), span = +b.slice(0, 4) - +a.slice(0, 4), last = Y - 1 - span, set = P.map(() => []);
   for (let k = 0; k < 10; k += 2) await Promise.all([k, k + 1].map(async q => { const y = last - q, fix = (d, o) => (y + o) + (d.slice(5) === '02-29' ? '-02-28' : d.slice(4)); const r = await fetch(AR + loc(P) + `&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&start_date=${fix(a, 0)}&end_date=${fix(b, span)}`); if (!r.ok) throw 0; const j = await r.json(); (Array.isArray(j) ? j : [j]).forEach((x, m) => set[m].push({ time: x.daily.time, tmax: x.daily.temperature_2m_max, tmin: x.daily.temperature_2m_min, rain: x.daily.precipitation_sum })); }));
   const o = { years: [last - 9, last], v: set.map((s, i) => C.normals(s, md(i))) }; put(key, JSON.stringify(o)); return o; }
 let wxStop = '';
 function renderWx() {
   if (!wxStop || idx(wxStop) < 0) wxStop = ST[days[0].b].n; const I = inRange();
-  $('p-wx').innerHTML = `<div class="grid"><label>Date du jour 1<input type="date" id="wdate" value="${esc(S.date)}"></label></div><div id="wtrek"></div><h2>Prévision à 7 jours</h2><select id="wstop" aria-label="Lieu">${ST.map(s => `<option${s.n === wxStop ? ' selected' : ''}>${esc(s.n)}</option>`).join('')}</select><div id="wplace"></div><p class="hint">Modèles à maille de quelques kilomètres, ajustés à l'altitude. En montagne, un orage local peut leur échapper : consulte aussi <a href="https://vigilance.meteofrance.fr" target="_blank" rel="noopener">Météo-France</a> et le gardien. Données <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>, CC BY 4.0.</p>`;
-  $('wdate').onchange = () => { S.date = $('wdate').value; $('date').value = S.date; refresh(); }; $('wstop').onchange = () => { wxStop = $('wstop').value; place(); }; place(); trek(I);
+  $('p-wx').innerHTML = `<p class="wstart"><span>${S.date ? `Départ le <b>${dateFr(S.date).replace(/\.$/, '')}</b>.` : `Aucune date choisie : prévision à partir de <b>demain, ${dateFr(d1()).replace(/\.$/, '')}</b>.`}</span> <button class="mini" id="wset">${S.date ? 'Modifier' : 'Choisir la date'}</button></p><div id="wtrek"></div><h2>Prévision à 7 jours</h2><select id="wstop" aria-label="Lieu">${ST.map(s => `<option${s.n === wxStop ? ' selected' : ''}>${esc(s.n)}</option>`).join('')}</select><div id="wplace"></div><p class="hint">Modèles à maille de quelques kilomètres, ajustés à l'altitude. En montagne, un orage local peut leur échapper : consulte aussi <a href="https://vigilance.meteofrance.fr" target="_blank" rel="noopener">Météo-France</a> et le gardien. Données <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>, CC BY 4.0.</p>`;
+  $('wset').onclick = () => { show('tools'); $('date').focus(); }; $('wstop').onchange = () => { wxStop = $('wstop').value; place(); }; place(); trek(I);
 }
 async function place() { const n = ++place.n, e = $('wplace'), s = ST[idx(wxStop)]; e.innerHTML = '<p class="hint">Chargement.</p>'; let h; try { const o = await wxGet('p:' + s.n, FC + loc([s]) + `&${DAILY}&forecast_days=7`, 36e5), d = o.d[0].daily; h = '<table><tbody>' + d.time.map((t, i) => `<tr><td>${dateFr(t)}</td><td>${ico(d.weather_code[i])} ${C.wxName(d.weather_code[i])}</td><td class="r">${deg(d.temperature_2m_min[i])} / ${deg(d.temperature_2m_max[i])}</td><td>${n1(d.precipitation_sum[i] || 0)} mm<br><small>${n0(d.wind_gusts_10m_max[i])} km/h</small></td></tr>`).join('') + `</tbody></table><p class="hint">À ${n0(s.ele)} m. Pluie du jour et rafale maximale. ${when(o)}</p>`; } catch (x) { h = '<p>Météo indisponible. Elle demande une connexion.</p>'; } if (n === place.n && $('wplace')) $('wplace').innerHTML = h; } place.n = 0;
 async function trek(I) { const n = ++trek.n, e = $('wtrek'), out = h => { if (n === trek.n && $('wtrek')) $('wtrek').innerHTML = h; };
-  if (!S.date) return out('<p>Indique ta date de départ : tu verras la prévision jour par jour dès 15 jours avant, et d\'ici là les moyennes de saison.</p>'); out('<p class="hint">Chargement.</p>');
-  if (I.length) { try { const o = await trekWx(); return out('<h2>Sur le parcours</h2>' + days.map((d, i) => { const w = o.out[i]; if (!w) return `<div class="b"><b>J${i + 1} ${esc(ST[d.b].n)}</b><br><small>Hors de la fenêtre de prévision.</small></div>`; const a = alerts(w, i); return `<div class="b"><div class="top"><div><b>J${i + 1} ${esc(ST[d.b].n)}</b><br><small>${dateFr(C.addDays(S.date, i))}</small></div><div class="wv">${ico(w.high.code)} ${C.wxName(w.high.code)}</div></div><small class="num">Point haut ${deg(w.high.min)} / ${deg(w.high.max)}, rafales ${n0(w.high.gust)} km/h, pluie ${n1(w.high.mm || 0)} mm (${w.high.pr ?? '?'} %). Nuit ${deg(w.night.min)}.</small>${a.map(x => `<br><span class="t-bad">${x}</span>`).join('')}</div>`; }).join('') + `<p class="hint">${when(o)} Au-delà de 5 jours, la tendance seule est fiable.</p>`); } catch (x) { return out('<p>Prévision indisponible. Elle demande une connexion.</p>'); } }
-  if (gap(S.date) < 0) return out('<p>Cette date est passée.</p>');
+  out('<p class="hint">Chargement.</p>');
+  if (I.length) { try { const o = await trekWx(); return out('<h2>Sur le parcours</h2>' + days.map((d, i) => { const w = o.out[i]; if (!w) return `<div class="b"><b>J${i + 1} ${esc(ST[d.b].n)}</b><br><small>Hors de la fenêtre de prévision.</small></div>`; const a = alerts(w, i); return `<div class="b"><div class="top"><div><b>J${i + 1} ${esc(ST[d.b].n)}</b><br><small>${dateFr(C.addDays(d1(), i))}</small></div><div class="wv">${ico(w.high.code)} ${C.wxName(w.high.code)}</div></div><small class="num">Point haut ${deg(w.high.min)} / ${deg(w.high.max)}, rafales ${n0(w.high.gust)} km/h, pluie ${n1(w.high.mm || 0)} mm (${w.high.pr ?? '?'} %). Nuit ${deg(w.night.min)}.</small>${a.map(x => `<br><span class="t-bad">${x}</span>`).join('')}</div>`; }).join('') + `<p class="hint">${when(o)} Au-delà de 5 jours, la tendance seule est fiable.</p>`); } catch (x) { return out('<p>Prévision indisponible. Elle demande une connexion.</p>'); } }
+  if (gap(d1()) < 0) return out('<p>Cette date est passée.</p>');
   try { const c = await climate(); out(`<h2>Moyennes de saison</h2><table><thead><tr><th>Nuit</th><th class="r">Au plus froid</th><th class="r">Au plus chaud</th><th class="r">Jours de pluie</th></tr></thead><tbody>${days.map((d, i) => { const v = c.v[i]; return v ? `<tr><td>J${i + 1} ${esc(ST[d.b].n)}</td><td class="r">${deg(v.tmin)}</td><td class="r">${deg(v.tmax)}</td><td>${Math.round(v.wet * 100)} %</td></tr>` : ''; }).join('')}</tbody></table><p class="hint">Moyennes ${c.years[0]} à ${c.years[1]}, à 3 jours près, à l'altitude du lieu. Un jour de pluie compte au moins 1 mm. La prévision réelle s'affichera 15 jours avant.</p>`); } catch (x) { out('<p>Moyennes de saison indisponibles. Elles demandent une connexion.</p>'); } } trek.n = 0;
 
 /* ---------- tables ---------- */
@@ -331,10 +335,11 @@ function listBind(host) { host.querySelectorAll('[data-l]').forEach(e => { const
   e.querySelectorAll('[data-ld]').forEach(b => b.onclick = () => { L.splice(+b.dataset.ld, 1); again(); }); }); }
 function transport() { const T = D.transport; if (!T) return ''; const f = x => `<div class="b"><b>${esc(x.n)}</b><br>${esc(x.t)}<div class="ln">${x.tel ? telF(x.tel) : ''}${x.url ? ext(x.url, 'Site') : ''}</div></div>`; return `<h2>Rejoindre Calenzana</h2>${T.aller.map(f).join('')}<h2>Repartir de Conca</h2>${T.retour.map(f).join('')}<p class="hint">Relevé en ${esc(T.date)} sur ${ext(T.src, 'gr20-infos.com')}. Horaires 2027 à vérifier.</p>`; }
 const PANES = { plan: renderPlan, day: renderDay, wx: renderWx, food: renderFood, book: renderBook, tools: () => {} };
-function view(move) {
-  const a = $('app'), v = tab === 'plan' ? (mapOpen ? 'carte' : 'carnet') : tab === 'day' && sel >= 0 ? (full ? 'fiche' : 'etape') : 'autre', changed = a.dataset.view !== v; a.dataset.view = v;
-  $('mapbtn').textContent = mapOpen ? 'Masquer la carte' : 'Voir la carte'; if (map) map.resize(); drawProfile(); drawMini(); if (changed && v !== 'fiche' && innerWidth < 900) scrollTo(0, 0); if (move) fit(); }
-function show(t, focus) { const f = (tab === 'food') !== (t === 'food'); tab = t; if (f) drawMarkers(); for (const k in PANES) { const b = $('t-' + k); b.setAttribute('aria-selected', k === t); b.tabIndex = k === t ? 0 : -1; $('p-' + k).hidden = k !== t; } PANES[t](); view(); if (focus) $('t-' + t).focus(); }
+function mapBar() { if (sel < 0) return; const d = days[sel]; $('mtxt').innerHTML = `<b>J${sel + 1} → ${esc(ST[d.b].n)}</b><small>${n1(d.km)} km · +${n0(d.up)} m · ${hm(d.t)}</small>`; $('mprev').disabled = !sel; $('mnext').disabled = sel >= days.length - 1; }
+function view(move) { $('bigbtn').setAttribute('aria-label', big ? 'Réduire la carte' : 'Carte en grand'); $('bigbtn').title = big ? 'Réduire la carte' : 'Carte en grand';
+  const a = $('app'), v = tab === 'plan' ? (mapOpen ? 'carte' : 'carnet') : tab === 'day' && sel >= 0 ? (big ? 'grande' : full ? 'fiche' : 'etape') : tab === 'food' ? 'autre' : 'page', changed = a.dataset.view !== v; a.dataset.view = v;
+  $('mapbtn').textContent = mapOpen ? 'Masquer la carte' : 'Voir la carte'; mapBar(); if (map) map.resize(); drawProfile(); drawMini(); if (changed && v !== 'fiche' && innerWidth < 900) scrollTo(0, 0); if (move) fit(); }
+function show(t, focus) { if (t !== 'day') big = false; const f = (tab === 'food') !== (t === 'food'); tab = t; if (f) drawMarkers(); for (const k in PANES) { const b = $('t-' + k); b.setAttribute('aria-selected', k === t); b.tabIndex = k === t ? 0 : -1; $('p-' + k).hidden = k !== t; } PANES[t](); view(); if (focus) $('t-' + t).focus(); }
 for (const k in PANES) $('t-' + k).onclick = () => show(k);
 document.querySelector('nav').onkeydown = e => { const K = Object.keys(PANES), i = K.indexOf(tab), d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) show(K[(i + d + K.length) % K.length], true); };
 function select(i, stay) { if (i === sel && stay) return; if (i !== sel) full = false; if (i < 0) mapOpen = false; sel = i; restyle(); drawMarkers(); curKm = null; if (cursor) cursor.remove(); ptxt(); drawProfile(); show(i < 0 && tab === 'day' ? 'plan' : i < 0 ? tab : 'day'); if (!stay) fit(); else if (map) map.resize(); }
@@ -424,11 +429,13 @@ function drag(el, key, dir, axis, fold) {
 drag($('sv'), 'aw', 1, 'clientX', 'noA'); drag($('sh'), 'ph', -1, 'clientY', 'noP');
 $('base').innerHTML = Object.entries(BASES).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
 $('base').onchange = () => { S.base = $('base').value; save(); loadBase(); };
-$('marks').setAttribute('aria-pressed', S.marks); $('marks').onclick = () => { S.marks = !S.marks; $('marks').setAttribute('aria-pressed', S.marks); save(); drawMarkers(); };
+$('marks').setAttribute('aria-pressed', S.marks); $('marks').onclick = () => { S.marks = !S.marks; $('marks').setAttribute('aria-pressed', S.marks); save(); drawMarkers(); toast(S.marks ? (map && map.getZoom() < 10.3 ? 'Eau et sorties : zoome pour les voir.' : 'Eau et sorties affichées.') : 'Eau et sorties masquées.'); };
 $('adapt').checked = S.adapt; $('adapt').onchange = () => { S.adapt = $('adapt').checked; refresh(); };
 $('parc').onclick = () => { S.ry = 'parc'; S.slow = 0; applyRef(); fillTools(); refresh(); };
 $('d3').onclick = () => { if (!map) return; d3 = !d3; $('d3').setAttribute('aria-pressed', d3); loadBase(); map.easeTo({ pitch: d3 ? 62 : 0, bearing: d3 ? map.getBearing() : 0 }); };
-$('fit').onclick = () => sel < 0 ? fit() : select(-1);
+$('fit').onclick = () => { if (sel < 0) return fit(); const wasBig = big; select(-1); if (wasBig) { mapOpen = true; view(true); } };
+$('bigbtn').onclick = () => { big = !big; view(true); }; $('mback').onclick = () => { big = false; view(true); };
+$('mprev').onclick = () => select(sel - 1); $('mnext').onclick = () => select(sel + 1);
 
 $('title').textContent = D.title; $('src').textContent = D.sources;
 layout(); compute(); fillTools(); show('plan'); offUI(); official(); initMap(); drawMarkers(); ptxt(); drawProfile();

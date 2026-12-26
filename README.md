@@ -16,7 +16,7 @@
 3. Dans le dépôt : Settings > Pages > Source : **GitHub Actions**.
 4. Onglet Actions > « Tests et mise en ligne » > Run workflow. Ensuite, chaque envoi teste et publie tout seul.
 5. Ouvrir `https://TON_COMPTE.github.io/gr20-carte/` sur le téléphone, puis Partager > Sur l'écran d'accueil (iPhone).
-6. Onglet Outils > Enregistrer la carte, en Wi-Fi. Vérifier ensuite en mode avion.
+6. Onglet Réglages > Enregistrer la carte, en Wi-Fi. Vérifier ensuite en mode avion.
 
 La page est publique. Notes, réservations, temps réels et téléphone du proche restent dans le navigateur. Le rythme par défaut reproduit les durées du Parc : aucune donnée personnelle n'est publiée.
 

@@ -85,13 +85,21 @@ progress{width:100%;accent-color:var(--red)}
 @media(max-width:899px){#afold{display:none}header{padding-right:16px}
  [data-view=fiche] .mini-prof{display:none}
  .carnet-top{display:flex;justify-content:flex-end;margin-bottom:8px}
- [data-view=carnet] main,[data-view=carnet] .prof,[data-view=carte] .prof{display:none}
+ [data-view=carnet] main,[data-view=carnet] .prof,[data-view=carte] .prof,[data-view=page] main,[data-view=page] .prof{display:none}
  [data-view=etape] .prof{display:none}
+ :is([data-view=etape],[data-view=fiche],[data-view=grande]) .ctl #bigbtn.ib{display:grid}
+ [data-view=grande] main{height:calc(100dvh - 44px - env(safe-area-inset-top))}
+ [data-view=grande] .prof,[data-view=grande] header,[data-view=grande] .body{display:none}[data-view=grande] #toast{bottom:92px}
+ [data-view=grande] #mbar{display:flex}[data-view=grande] .maplibregl-ctrl-bottom-right,[data-view=grande] .maplibregl-ctrl-bottom-left{bottom:calc(76px + env(safe-area-inset-bottom))}
+ .prof{height:210px}.noprof .prof{height:auto}
  [data-view=etape] :is(#d3,#fit){display:none}
  [data-view=carte] main{height:62vh}[data-view=etape] main{height:32vh}
  [data-view=etape] .body{padding-top:4px}[data-view=etape] .mini-prof canvas{height:155px;margin-bottom:8px}[data-view=etape] dl{margin:8px 0;gap:6px 8px}
  [data-view=etape] header,[data-view=fiche] header{display:none}
- [data-view=carnet] header{padding-top:calc(14px + env(safe-area-inset-top))}}
+ .app{padding-top:calc(44px + env(safe-area-inset-top))}
+ nav{position:fixed;top:0;left:0;right:0;padding-top:env(safe-area-inset-top)}
+ [data-view] .ctl{top:10px}.maplibregl-ctrl-top-right{top:0}
+ [data-full]{scroll-margin-top:calc(54px + env(safe-area-inset-top))}}
 @media(prefers-reduced-motion:no-preference){[data-view=etape] #p-day,[data-view=carnet] #p-plan{animation:monte .22s ease-out}@keyframes monte{from{opacity:0;transform:translateY(14px)}}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{
@@ -115,3 +123,18 @@ dialog{width:min(520px,100vw);max-width:100vw;max-height:100dvh;margin:auto;bord
 .call{display:block;text-align:center;background:#c8102e;color:#fff;text-decoration:none;font-size:26px;font-weight:750;border-radius:12px;padding:18px;margin-bottom:12px}.gps{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;margin:14px 0 2px}a.btn{text-decoration:none;color:var(--ink)}
 details{margin:10px 0}summary{font-weight:600;padding:6px 0}.li{display:grid;grid-template-columns:18px minmax(0,1fr) 78px auto;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}.li input[type=number]{padding:5px 7px;font-size:16px}.li.add{grid-template-columns:minmax(0,1fr) auto}
 @media(max-width:600px){dialog{width:100vw;height:100dvh;border-radius:0;padding:calc(16px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom))}}
+.wstart{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#mbar{display:none}
+#mbar{position:absolute;z-index:3;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));align-items:center;gap:6px;padding:8px;background:var(--bg);border-radius:14px;box-shadow:0 2px 12px #0006}
+#mbar button{flex:none;min-height:48px;min-width:40px}#mtxt{flex:1;display:flex;flex-direction:column;line-height:1.25;overflow:hidden}#mtxt b,#mtxt small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#mtxt b{font:700 16px var(--head)}#mtxt small{font-size:12px}
+.ctl .ib{position:relative;display:grid;place-items:center;width:44px;height:44px;padding:0;font-size:14px;font-weight:700;border-radius:10px}
+.ctl label.ib{background:var(--bg);border:1px solid var(--line);box-shadow:0 1px 4px #0003;cursor:pointer}.ctl label.ib:focus-within{outline:3px solid var(--red);outline-offset:2px}
+.ctl label.ib select{position:absolute;inset:0;width:100%;height:100%;opacity:0;padding:0;font-size:16px;box-shadow:none;cursor:pointer}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ico.moins,[data-view=grande] .ico.plus{display:none}[data-view=grande] .ico.moins{display:block}
+.ctl #bigbtn{display:none}
+
+/* Actions de la carte : petite colonne à droite, sous le zoom et la position. */
+.ctl{left:auto;right:calc(10px + env(safe-area-inset-right));top:148px;flex-direction:column;flex-wrap:nowrap;gap:5px;max-width:none}
+.ctl .ib{width:31px;height:31px;border-radius:6px;font-size:12px}.ctl .ib::after{content:"";position:absolute;inset:-3px -8px -2px}.ctl label.ib::after{display:none}.ctl .ico{width:18px;height:18px}
+@media(max-width:899px){[data-view] .ctl{top:148px}
+ [data-view=etape] .maplibregl-ctrl-top-right .maplibregl-ctrl-group:first-child{display:none}[data-view=etape] .ctl{top:46px}}
