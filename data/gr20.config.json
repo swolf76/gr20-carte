@@ -1,0 +1,1382 @@
+{
+ "title": "GR20 Calenzana → Conca",
+ "main": "principale",
+ "tracks": {
+  "principale": {
+   "file": "gpx/gr-20-corcega-track-completo.gpx",
+   "reverse": true
+  },
+  "t2018": {
+   "file": "gpx/gr20-2018-complete-northsouth.gpx"
+  },
+  "t3": {
+   "file": "gpx/corcega-gr20-calenzana-conca.gpx"
+  }
+ },
+ "stops": [
+  {
+   "n": "Calenzana",
+   "lat": 42.50757,
+   "lon": 8.85544,
+   "kind": "start"
+  },
+  {
+   "n": "Ortu di u Piobbu",
+   "lat": 42.46515,
+   "lon": 8.90674,
+   "kind": "refuge"
+  },
+  {
+   "n": "Carrozzu",
+   "lat": 42.426,
+   "lon": 8.90088,
+   "kind": "refuge"
+  },
+  {
+   "n": "Asco Stagnu",
+   "lat": 42.40352,
+   "lon": 8.92251,
+   "kind": "gite"
+  },
+  {
+   "n": "Tighjettu",
+   "lat": 42.36221,
+   "lon": 8.9089,
+   "kind": "refuge"
+  },
+  {
+   "n": "Ciottulu di i Mori",
+   "lat": 42.33494,
+   "lon": 8.86811,
+   "kind": "refuge"
+  },
+  {
+   "n": "Castel de Vergio",
+   "lat": 42.28649,
+   "lon": 8.89392,
+   "kind": "gite"
+  },
+  {
+   "n": "Manganu",
+   "lat": 42.21988,
+   "lon": 8.98046,
+   "kind": "refuge"
+  },
+  {
+   "n": "Petra Piana",
+   "lat": 42.19814,
+   "lon": 9.05179,
+   "kind": "refuge"
+  },
+  {
+   "n": "Onda",
+   "lat": 42.15324,
+   "lon": 9.07387,
+   "kind": "refuge"
+  },
+  {
+   "n": "Vizzavona",
+   "lat": 42.12783,
+   "lon": 9.13302,
+   "kind": "gite"
+  },
+  {
+   "n": "Capannelle",
+   "lat": 42.07731,
+   "lon": 9.15028,
+   "kind": "refuge"
+  },
+  {
+   "n": "Prati",
+   "lat": 42.00852,
+   "lon": 9.2181,
+   "kind": "refuge"
+  },
+  {
+   "n": "Usciolu",
+   "lat": 41.93511,
+   "lon": 9.2062,
+   "kind": "refuge"
+  },
+  {
+   "n": "Matalza",
+   "lat": 41.8741,
+   "lon": 9.1523,
+   "kind": "est"
+  },
+  {
+   "n": "Asinau",
+   "lat": 41.84145,
+   "lon": 9.21442,
+   "kind": "refuge"
+  },
+  {
+   "n": "Paliri",
+   "lat": 41.79421,
+   "lon": 9.2599,
+   "kind": "refuge"
+  },
+  {
+   "n": "Conca",
+   "lat": 41.73359,
+   "lon": 9.33714,
+   "kind": "end"
+  }
+ ],
+ "variants": [
+  {
+   "id": "cinto",
+   "from": "Asco Stagnu",
+   "kind": "summit",
+   "summit": [
+    42.37972,
+    8.94565
+   ],
+   "label": "Monte Cinto (aller-retour)",
+   "note": "Détour hors GR20 depuis la Pointe des Éboulis. Passages d'escalade facile."
+  },
+  {
+   "id": "cretes",
+   "from": "Petra Piana",
+   "kind": "alt",
+   "alt": "principale",
+   "base": "t3",
+   "label": "Crêtes de Petra Piana à Onda",
+   "note": "Variante alpine balisée en jaune, plus courte et plus technique. À éviter par grand vent."
+  },
+  {
+   "id": "bavella",
+   "from": "Asinau",
+   "kind": "alt",
+   "alt": "principale",
+   "base": "t2018",
+   "label": "Aiguilles de Bavella",
+   "note": "Variante alpine par Bocca di u Pargulu, avec un passage équipé d'une chaîne."
+  }
+ ],
+ "plans": [
+  {
+   "label": "Plan initial, 9 jours",
+   "nights": [
+    "Carrozzu",
+    "Tighjettu",
+    "Manganu",
+    "Onda",
+    "Capannelle",
+    "Prati",
+    "Matalza",
+    "Paliri"
+   ]
+  },
+  {
+   "label": "Variante, 8 jours",
+   "nights": [
+    "Carrozzu",
+    "Tighjettu",
+    "Manganu",
+    "Onda",
+    "Capannelle",
+    "Usciolu",
+    "Asinau"
+   ]
+  }
+ ],
+ "contacts": {
+  "Ortu di u Piobbu": {
+   "type": "parc"
+  },
+  "Carrozzu": {
+   "type": "parc"
+  },
+  "Tighjettu": {
+   "type": "parc"
+  },
+  "Manganu": {
+   "type": "parc"
+  },
+  "Petra Piana": {
+   "type": "parc"
+  },
+  "Onda": {
+   "type": "parc",
+   "note": "16 places en dortoir. La bergerie voisine sert les repas."
+  },
+  "Prati": {
+   "type": "parc"
+  },
+  "Usciolu": {
+   "type": "parc"
+  },
+  "Asinau": {
+   "type": "parc",
+   "note": "Pas de dortoir : le refuge a brûlé en 2016. Seulement du bivouac et des tentes à louer sur place (fiche de juillet 2025)."
+  },
+  "Paliri": {
+   "type": "parc"
+  },
+  "Asco Stagnu": {
+   "type": "prive",
+   "note": "Un refuge existe aussi à Haut-Asco : cherche-le sur pnr-resa.corsica. L'hôtel se réserve en direct.",
+   "items": [
+    {
+     "name": "Hôtel-restaurant Le Chalet",
+     "tel": "+33495478108",
+     "site": "https://www.hotel-lechalet-asco.com"
+    }
+   ]
+  },
+  "Castel de Vergio": {
+   "type": "prive",
+   "note": "Hôtel, gîte et bivouac tenus par la même maison. Le bar-restaurant sert midi et soir.",
+   "items": [
+    {
+     "name": "Hôtel Castel de Vergio",
+     "tel": "+33612748704",
+     "mail": "info@casteldevergio.com",
+     "site": "https://www.hotel-castel-vergio.com"
+    }
+   ]
+  },
+  "Capannelle": {
+   "type": "prive",
+   "note": "le-gr20.fr décrit Capanelle comme un gîte privé. Le Parc affiche, près d'E Capanelle, le gîte U Fugone. À confirmer qu'il s'agit du même hébergement.",
+   "items": [
+    {
+     "name": "Gîte U Fugone",
+     "tel": "+33495570181",
+     "site": "https://gite-u-fugone.com/"
+    }
+   ]
+  },
+  "Vizzavona": {
+   "type": "prive",
+   "note": "Plusieurs établissements privés listés par le Parc.",
+   "items": [
+    {
+     "name": "Hôtel Gîte Le Monte d’Oru",
+     "tel": "+33495472106"
+    },
+    {
+     "name": "Hôtel Gîte Le Vizzavona",
+     "tel": "+33495472112",
+     "tel2": "+33672431442"
+    },
+    {
+     "name": "Gîte du GR20 face à la gare",
+     "tel": "+33495472220"
+    },
+    {
+     "name": "L’Alzarella (bivouac et location de tente)",
+     "tel": "+33495311319"
+    },
+    {
+     "name": "La halte du Prince",
+     "tel": "+33495463102"
+    }
+   ]
+  },
+  "Matalza": {
+   "type": "prive",
+   "note": "Position de Matalza estimée sur la trace. Le Parc liste trois hébergements privés pour la fin de l'étape (Cuscionu).",
+   "items": [
+    {
+     "name": "Gîte Matalza",
+     "tel": "+33685328709",
+     "site": "https://www.refugedematalza.com/"
+    },
+    {
+     "name": "Bergerie de Bassetta",
+     "tel": "+33676784048",
+     "site": "https://www.bergerie-de-basseta.fr"
+    },
+    {
+     "name": "Bergerie d’I Croci",
+     "mail": "bergeriedecroci@gmail.com",
+     "site": "https://www.gr20-croci.com/"
+    }
+   ]
+  },
+  "Ciottulu di i Mori": {
+   "type": "parc"
+  },
+  "Col de Verde": {
+   "type": "prive",
+   "note": "Gîte au bord de la route et du GR20.",
+   "items": [
+    {
+     "name": "Relais San Petru di Verde",
+     "site": "http://www.boccadiverdi.com/"
+    }
+   ]
+  },
+  "Col de Bavella": {
+   "type": "prive",
+   "note": "Deux gîtes avec restaurant, sur la route du col.",
+   "items": [
+    {
+     "name": "Auberge du Col de Bavella",
+     "tel": "+33495720987",
+     "tel2": "+33613141733",
+     "site": "http://www.auberge-bavella.com"
+    },
+    {
+     "name": "Les Aiguilles de Bavella",
+     "tel": "+33988773523",
+     "site": "https://www.les-aiguilles-de-bavella.fr"
+    }
+   ]
+  }
+ },
+ "booking": {
+  "url": "https://pnr-resa.corsica/index.php?s=1",
+  "tel": [
+   "+33420061200",
+   "+33495517906"
+  ],
+  "mail": "contact@pnr-resa.corsica",
+  "hours": "lundi au vendredi, 9 h à 17 h",
+  "rules": [
+   "Réservation obligatoire pour toutes les formules, bivouac compris (règle 2026).",
+   "En 2026, les réservations ont ouvert le 20 janvier et les refuges étaient gardés du 16 mai au 4 octobre. Dates 2027 non publiées au 25 décembre 2026.",
+   "Ortu di u Piobbu, Carrozzu et Usciolu se remplissent très tôt.",
+   "Date ou refuge modifiables jusqu'à 2 jours avant, selon les places. Lit gardé jusqu'à 19 h.",
+   "Lit en refuge : 20 € en 2026, d'après un article de presse. Repas à payer sur place, en espèces."
+  ],
+  "sources": [
+   "https://www.ffrandonnee.fr/s-informer/actualites/gr-20-ouverture-des-reservations-pour-la-saison-2026",
+   "https://ulysse.com/news/gr20-2026-reservation-prix-nouvelles-regles",
+   "https://pnr-resa.corsica/",
+   "https://gr20-infos.com/refuges/ciottulu/"
+  ]
+ },
+ "sources": "Traces : trois GPX du dépôt GitHub badsyntax/gr-20. Tracé classique du GR20, variantes en option. D+ et D− : altitude lissée, seuil de 10 m. Position de Matalza estimée. Points d'eau : contributeurs de Refuges.info, CC BY-SA 2.0.",
+ "places": [
+  {
+   "n": "Col de Verde",
+   "lat": 42.028,
+   "lon": 9.1941,
+   "kind": "gite"
+  },
+  {
+   "n": "Col de Bavella",
+   "lat": 41.7955,
+   "lon": 9.2243,
+   "kind": "gite"
+  }
+ ],
+ "ref": {
+  "hs": 4.4,
+  "vu": 385,
+  "vd": 550,
+  "label": "Durées du Parc"
+ },
+ "tables": {
+  "date": "décembre 2026",
+  "trail": [
+   {
+    "n": "Le GR20",
+    "at": "Calenzana",
+    "tel": "+33495325417",
+    "site": "https://www.le-gr-20-restaurant-calenzana.fr/",
+    "note": "10 rue du Fond. Cuisine corse, pizzas, grillades."
+   },
+   {
+    "n": "Le Chalet",
+    "at": "Asco Stagnu",
+    "tel": "+33495478108",
+    "site": "https://www.hotel-lechalet-asco.com",
+    "note": "Restaurant de l'hôtel, à Haut-Asco."
+   },
+   {
+    "n": "Castel de Vergio",
+    "at": "Castel de Vergio",
+    "tel": "+33612748704",
+    "site": "https://www.hotel-castel-vergio.com",
+    "note": "Bar-restaurant midi et soir, carte acceptée. Épicerie au gîte."
+   },
+   {
+    "n": "U Castellu",
+    "at": "Vizzavona",
+    "tel": "+33495305300",
+    "site": "http://hotel-ucastellu.fr",
+    "gm": [
+     "Sélectionné",
+     "https://fr.gaultmillau.com/en/restaurants/u-castellu"
+    ],
+    "note": "Restaurant d'hôtel."
+   },
+   {
+    "n": "Restaurant de la Gare",
+    "at": "Vizzavona",
+    "note": "Repas et boissons à la gare, avec épicerie."
+   },
+   {
+    "n": "Relais San Petru di Verde",
+    "at": "Col de Verde",
+    "site": "http://www.boccadiverdi.com/",
+    "note": "Auberge au bord du GR20. Repas à confirmer auprès d'elle."
+   },
+   {
+    "n": "Auberge du Col de Bavella",
+    "at": "Col de Bavella",
+    "tel": "+33495720987",
+    "site": "http://www.auberge-bavella.com",
+    "note": "Cuisine corse, service continu en saison."
+   },
+   {
+    "n": "Les Aiguilles de Bavella",
+    "at": "Col de Bavella",
+    "tel": "+33988773523",
+    "site": "https://www.les-aiguilles-de-bavella.fr",
+    "note": "Service continu."
+   },
+   {
+    "n": "La Tonnelle",
+    "at": "Conca",
+    "tel": "+33495714655",
+    "site": "http://www.gite-la-tonnelle.com",
+    "note": "Restaurant du gîte. Ouvert du 15 mai au 31 décembre."
+   },
+   {
+    "n": "San Pasquale",
+    "at": "Conca",
+    "site": "https://www.visit-corsica.com/fr/Mon-sejour/Hebergement/Hotels/SAN-PASQUALE",
+    "note": "Restaurant de l'hôtel-gîte, le soir."
+   }
+  ],
+  "towns": [
+   {
+    "n": "Lumio",
+    "lat": 42.5786,
+    "lon": 8.8331,
+    "zone": "Avant le départ, en Balagne",
+    "list": [
+     {
+      "n": "A Casa di Mà",
+      "gm": [
+       "15/20",
+       "https://fr.gaultmillau.com/en/restaurants/la-table-di-ma-a-casa-di-ma"
+      ],
+      "mi": [
+       "1 étoile",
+       "https://guide.michelin.com/fr/fr/corse/lumio/restaurant/a-casa-di-ma"
+      ]
+     }
+    ]
+   },
+   {
+    "n": "Calvi",
+    "lat": 42.5676,
+    "lon": 8.7574,
+    "zone": "Avant le départ, en Balagne",
+    "list": [
+     {
+      "n": "Le Joia, La Signoria",
+      "gm": [
+       "14/20",
+       "https://fr.gaultmillau.com/en/restaurants/restaurant-hotel-la-signoria"
+      ]
+     },
+     {
+      "n": "La Table by La Villa",
+      "mi": [
+       "Sélectionné",
+       "https://guide.michelin.com/fr/fr/corse/calvi/restaurant/la-table-by-la-villa"
+      ]
+     },
+     {
+      "n": "Le Bistrot dans l'Herbe",
+      "gm": [
+       "12,5/20",
+       "https://fr.gaultmillau.com/en/restaurants/le-bistrot-dans-l-herbe"
+      ]
+     },
+     {
+      "n": "Le Comme Chez Soi",
+      "gm": [
+       "12/20",
+       "https://fr.gaultmillau.com/en/restaurants/le-comme-chez-soi"
+      ]
+     },
+     {
+      "n": "La Table de Sabine",
+      "gm": [
+       "11,5/20",
+       "https://fr.gaultmillau.com/en/restaurants/la-table-de-sabine"
+      ]
+     },
+     {
+      "n": "Casa Vinu",
+      "gm": [
+       "11/20",
+       "https://fr.gaultmillau.com/en/restaurants/casa-vinu"
+      ]
+     },
+     {
+      "n": "Le Tire-Bouchon",
+      "gm": [
+       "Sélectionné",
+       "https://fr.gaultmillau.com/en/restaurants/le-tire-bouchon-restaurant"
+      ]
+     },
+     {
+      "n": "U Fornu",
+      "gm": [
+       "Sélectionné",
+       "https://fr.gaultmillau.com/en/restaurants/u-fornu"
+      ]
+     }
+    ]
+   },
+   {
+    "n": "Pigna",
+    "lat": 42.5997,
+    "lon": 8.903,
+    "zone": "Avant le départ, en Balagne",
+    "list": [
+     {
+      "n": "A Mandria di Pigna",
+      "mi": [
+       "Bib Gourmand",
+       "https://guide.michelin.com/fr/fr/corse/fr-pigna/restaurant/a-mandria-di-pigna"
+      ]
+     }
+    ]
+   },
+   {
+    "n": "Santa-Reparata-di-Balagna",
+    "lat": 42.6037,
+    "lon": 8.9286,
+    "zone": "Avant le départ, en Balagne",
+    "list": [
+     {
+      "n": "L'Aghjalle",
+      "mi": [
+       "Bib Gourmand",
+       "https://guide.michelin.com/fr/fr/corse/santa-reparata-di-balagna_1508608/restaurant/l-aghjalle"
+      ]
+     }
+    ]
+   },
+   {
+    "n": "Speloncato",
+    "lat": 42.5614,
+    "lon": 8.9805,
+    "zone": "Avant le départ, en Balagne",
+    "list": [
+     {
+      "n": "I Salti",
+      "mi": [
+       "Sélectionné",
+       "https://guide.michelin.com/fr/fr/corse/speloncato/restaurant/i-salti"
+      ]
+     }
+    ]
+   },
+   {
+    "n": "Algajola",
+    "lat": 42.6089,
+    "lon": 8.8603,
+    "zone": "Avant le départ, en Balagne",
+    "list": [
+     {
+      "n": "Le Nano",
+      "mi": [
+       "Sélectionné",
+       "https://guide.michelin.com/fr/fr/corse/algajola_1504716/restaurant/le-nano"
+      ]
+     }
+    ]
+   },
+   {
+    "n": "Corte",
+    "lat": 42.3062,
+    "lon": 9.1509,
+    "zone": "Au milieu, en train depuis Vizzavona",
+    "list": [
+     {
+      "n": "La Bistroteca",
+      "gm": [
+       "Sélectionné",
+       "https://fr.gaultmillau.com/en/restaurants/la-bistroteca"
+      ]
+     },
+     {
+      "n": "U Passa Tempu",
+      "gm": [
+       "Sélectionné",
+       "https://fr.gaultmillau.com/en/restaurants/u-passa-tempu"
+      ]
+     },
+     {
+      "n": "La Rivière des Vins",
+      "gm": [
+       "Sélectionné",
+       "https://fr.gaultmillau.com/en/restaurants/la-riviere-des-vins"
+      ]
+     },
+     {
+      "n": "Le 24",
+      "gm": [
+       "Sélectionné",
+       "https://fr.gaultmillau.com/en/restaurants/le-24-restaurant"
+      ]
+     },
+     {
+      "n": "Auberge de la Restonica",
+      "gm": [
+       "Sélectionné",
+       "https://fr.gaultmillau.com/en/restaurants/auberge-de-la-restonica"
+      ]
+     }
+    ]
+   },
+   {
+    "n": "Venaco",
+    "lat": 42.2306,
+    "lon": 9.1733,
+    "zone": "Au milieu, en train depuis Vizzavona",
+    "list": [
+     {
+      "n": "Le Vecchio, E Caselle",
+      "gm": [
+       "Sélectionné",
+       "https://fr.gaultmillau.com/en/restaurants/le-vecchio---e-caselle"
+      ]
+     }
+    ]
+   },
+   {
+    "n": "Zonza",
+    "lat": 41.7494,
+    "lon": 9.1708,
+    "zone": "Au sud, par la route de Bavella",
+    "list": [
+     {
+      "n": "Hôtel-Restaurant de la Terrasse",
+      "gm": [
+       "11/20",
+       "https://fr.gaultmillau.com/en/restaurants/hotel-restaurant-de-la-terrasse"
+      ]
+     },
+     {
+      "n": "L'Eternisula",
+      "gm": [
+       "Sélectionné",
+       "https://fr.gaultmillau.com/en/restaurants/l-eternisula"
+      ]
+     },
+     {
+      "n": "L'Aiglon",
+      "gm": [
+       "Sélectionné",
+       "https://fr.gaultmillau.com/en/restaurants/l-aiglon"
+      ]
+     },
+     {
+      "n": "A Nepita, Domaine Le Mouflon d'Or",
+      "mi": [
+       "Sélectionné",
+       "https://guide.michelin.com/fr/fr/corse/zonza_1509075/restaurant/a-nepita-domaine-le-mouflon-d-or"
+      ]
+     }
+    ]
+   },
+   {
+    "n": "Levie",
+    "lat": 41.7036,
+    "lon": 9.1236,
+    "zone": "Au sud, par la route de Bavella",
+    "list": [
+     {
+      "n": "A Pignata",
+      "gm": [
+       "Sélectionné",
+       "https://fr.gaultmillau.com/en/restaurants/a-pignata"
+      ],
+      "mi": [
+       "Sélectionné",
+       "https://guide.michelin.com/fr/fr/corse/levie/restaurant/a-pignata"
+      ]
+     }
+    ]
+   },
+   {
+    "n": "Sainte-Lucie-de-Porto-Vecchio",
+    "lat": 41.6986,
+    "lon": 9.345,
+    "zone": "Après l'arrivée, côté mer",
+    "list": [
+     {
+      "n": "Alba, Hôtel Les Regalia",
+      "mi": [
+       "Sélectionné",
+       "https://guide.michelin.com/fr/fr/corse/sainte-lucie-de-porto-vecchio/restaurant/alba-hotel-les-regalia"
+      ]
+     },
+     {
+      "n": "Le Rouf",
+      "gm": [
+       "12/20",
+       "https://fr.gaultmillau.com/en/restaurants/le-rouf"
+      ]
+     },
+     {
+      "n": "La Table du Pinarello",
+      "gm": [
+       "11/20",
+       "https://fr.gaultmillau.com/en/restaurants/la-table-du-pinarello"
+      ]
+     }
+    ]
+   },
+   {
+    "n": "Sari-Solenzara",
+    "lat": 41.8567,
+    "lon": 9.3992,
+    "zone": "Après l'arrivée, côté mer",
+    "list": [
+     {
+      "n": "L'Alba",
+      "gm": [
+       "Sélectionné",
+       "https://fr.gaultmillau.com/en/restaurants/l-alba-20145"
+      ]
+     }
+    ]
+   },
+   {
+    "n": "Porto-Vecchio",
+    "lat": 41.5911,
+    "lon": 9.2794,
+    "zone": "Après l'arrivée, côté mer",
+    "list": [
+     {
+      "n": "Casadelmar",
+      "gm": [
+       "16,5/20",
+       "https://fr.gaultmillau.com/en/restaurants/casadelmar"
+      ],
+      "mi": [
+       "2 étoiles",
+       "https://guide.michelin.com/fr/fr/corse/porto-vecchio/restaurant/casadelmar"
+      ]
+     }
+    ]
+   }
+  ],
+  "guides": [
+   [
+    "Michelin, toute la Corse",
+    "https://guide.michelin.com/fr/fr/corse/restaurants"
+   ],
+   [
+    "Gault&Millau, Corse-du-Sud",
+    "https://fr.gaultmillau.com/en/corse/corse-du-sud/restaurants"
+   ],
+   [
+    "Gault&Millau, Calvi",
+    "https://fr.gaultmillau.com/en/corse/haute-corse/calvi/restaurants"
+   ],
+   [
+    "Gault&Millau, Corte",
+    "https://fr.gaultmillau.com/en/corse/haute-corse/corte/restaurants"
+   ]
+  ]
+ },
+ "water": [
+  {
+   "id": 8293,
+   "n": "Fontaine de Spasimata",
+   "lon": 8.89826,
+   "lat": 42.42676
+  },
+  {
+   "id": 4558,
+   "n": "Fontaine de Ciuttulu",
+   "lon": 8.86836,
+   "lat": 42.3349
+  },
+  {
+   "id": 8291,
+   "n": "Source de Capu Ladroncellu",
+   "lon": 8.91253,
+   "lat": 42.44382
+  },
+  {
+   "id": 8295,
+   "n": "Source du Haut Asco",
+   "lon": 8.92151,
+   "lat": 42.39763
+  },
+  {
+   "id": 8284,
+   "n": "Fontaine d'Ortiventi",
+   "lon": 8.85184,
+   "lat": 42.49682
+  },
+  {
+   "id": 8283,
+   "n": "Fontaine Sant'Antone",
+   "lon": 8.85535,
+   "lat": 42.5061
+  },
+  {
+   "id": 8290,
+   "n": "Source de Leccia Rossa",
+   "lon": 8.9038,
+   "lat": 42.44851
+  },
+  {
+   "id": 8289,
+   "n": "Source de la Mandriaccia",
+   "lon": 8.90389,
+   "lat": 42.45561
+  },
+  {
+   "id": 6324,
+   "n": "Source de Guagnarola",
+   "lon": 8.86516,
+   "lat": 42.31246
+  },
+  {
+   "id": 4496,
+   "n": "Source de Vaccaghia",
+   "lon": 8.97367,
+   "lat": 42.2361
+  },
+  {
+   "id": 4493,
+   "n": "Source de Vergio",
+   "lon": 8.87579,
+   "lat": 42.29594
+  },
+  {
+   "id": 4497,
+   "n": "Source de Ghiarghe Rosse",
+   "lon": 8.99015,
+   "lat": 42.39691
+  },
+  {
+   "id": 4547,
+   "n": "Sources de l'Inzecche",
+   "lon": 8.96202,
+   "lat": 42.25622
+  },
+  {
+   "id": 8305,
+   "n": "Source de Balanina",
+   "lon": 8.86749,
+   "lat": 42.32489
+  },
+  {
+   "id": 8311,
+   "n": "Source du col de Rinoso",
+   "lon": 9.02727,
+   "lat": 42.20737
+  },
+  {
+   "id": 7728,
+   "n": "Source de Castellaccio",
+   "lon": 8.89471,
+   "lat": 42.28525
+  },
+  {
+   "id": 9891,
+   "n": "Source de Bocca Soglia",
+   "lon": 9.02246,
+   "lat": 42.20405
+  },
+  {
+   "id": 4288,
+   "n": "Fontaine du Nino",
+   "lon": 8.93812,
+   "lat": 42.25441
+  },
+  {
+   "id": 8309,
+   "n": "Source de Bocca Alle Porte",
+   "lon": 9.00107,
+   "lat": 42.21238
+  },
+  {
+   "id": 8300,
+   "n": "Source de Bocca Crucetta",
+   "lon": 8.92536,
+   "lat": 42.37
+  },
+  {
+   "id": 4877,
+   "n": "Source de Ninu",
+   "lon": 8.94178,
+   "lat": 42.25628,
+   "i": 1
+  },
+  {
+   "id": 8285,
+   "n": "Source d'Arghioa",
+   "lon": 8.86548,
+   "lat": 42.48242
+  },
+  {
+   "id": 10459,
+   "n": "Source sud-ouest Capu a Rughia",
+   "lon": 8.87418,
+   "lat": 42.26567
+  },
+  {
+   "id": 9155,
+   "n": "Source d'e Custole Suprane",
+   "lon": 8.9132,
+   "lat": 42.2605
+  },
+  {
+   "id": 9156,
+   "n": "Source de Custole",
+   "lon": 8.9111,
+   "lat": 42.26128
+  },
+  {
+   "id": 4491,
+   "n": "Source de Colga",
+   "lon": 8.92934,
+   "lat": 42.26503
+  },
+  {
+   "id": 8308,
+   "n": "Source de la cascade de Filiccioni",
+   "lon": 8.98502,
+   "lat": 42.21336
+  },
+  {
+   "id": 8415,
+   "n": "Source de Lenzi",
+   "lon": 8.9866,
+   "lat": 42.23211
+  },
+  {
+   "id": 4544,
+   "n": "Source de Ceppu",
+   "lon": 8.98816,
+   "lat": 42.25161
+  },
+  {
+   "id": 4474,
+   "n": "Source des bergeries de Scaffone",
+   "lon": 8.85957,
+   "lat": 42.35289
+  },
+  {
+   "id": 4550,
+   "n": "Fontaine de Manivella",
+   "lon": 8.87961,
+   "lat": 42.27887
+  },
+  {
+   "id": 7053,
+   "n": "Source zone humide Grotaccia",
+   "lon": 9.08949,
+   "lat": 42.16151
+  },
+  {
+   "id": 8412,
+   "n": "Fontaine de l'Aghjola",
+   "lon": 9.12286,
+   "lat": 42.12464
+  },
+  {
+   "id": 8176,
+   "n": "Fontaine Noire",
+   "lon": 9.13475,
+   "lat": 42.13274
+  },
+  {
+   "id": 8320,
+   "n": "Fontaine d'Alzarella",
+   "lon": 9.13747,
+   "lat": 42.12399
+  },
+  {
+   "id": 6338,
+   "n": "Fontaine de Caracutu",
+   "lon": 9.13341,
+   "lat": 42.12426
+  },
+  {
+   "id": 6268,
+   "n": "Funtana di u Prete",
+   "lon": 9.14051,
+   "lat": 42.14268
+  },
+  {
+   "id": 6269,
+   "n": "Fontaine des scouts",
+   "lon": 9.14209,
+   "lat": 42.1415
+  },
+  {
+   "id": 10852,
+   "n": "Source",
+   "lon": 9.10929,
+   "lat": 42.14305,
+   "i": 1
+  },
+  {
+   "id": 9889,
+   "n": "Source du Pratu",
+   "lon": 9.10266,
+   "lat": 42.13816
+  },
+  {
+   "id": 10181,
+   "n": "Source de Portetu",
+   "lon": 9.0956,
+   "lat": 42.1195
+  },
+  {
+   "id": 9361,
+   "n": "Fontaine de l'hôtel",
+   "lon": 9.11885,
+   "lat": 42.11346
+  },
+  {
+   "id": 8319,
+   "n": "Fontaine de Fulminato",
+   "lon": 9.13317,
+   "lat": 42.11901
+  },
+  {
+   "id": 4472,
+   "n": "Fontaine des bergeries des Pozzi",
+   "lon": 9.11812,
+   "lat": 42.10507
+  },
+  {
+   "id": 8411,
+   "n": "Funtana di Tagliali",
+   "lon": 9.11537,
+   "lat": 42.10815
+  },
+  {
+   "id": 8410,
+   "n": "Fontaine de la femme perdue",
+   "lon": 9.13811,
+   "lat": 42.10795
+  },
+  {
+   "id": 8409,
+   "n": "Fontaine de Pistori",
+   "lon": 9.15723,
+   "lat": 42.11694
+  },
+  {
+   "id": 10390,
+   "n": "Source de Pistori",
+   "lon": 9.15529,
+   "lat": 42.11622
+  },
+  {
+   "id": 7951,
+   "n": "Fontaine de l'Ochju Piattu",
+   "lon": 9.15462,
+   "lat": 42.11441
+  },
+  {
+   "id": 8322,
+   "n": "Source de Scarpacciedé",
+   "lon": 9.15366,
+   "lat": 42.08938
+  },
+  {
+   "id": 9890,
+   "n": "Source de Scarpacceghje",
+   "lon": 9.15532,
+   "lat": 42.09103
+  },
+  {
+   "id": 9456,
+   "n": "Source Santa Maria",
+   "lon": 9.17378,
+   "lat": 42.10456
+  },
+  {
+   "id": 7950,
+   "n": "Fontaine de Capannelle",
+   "lon": 9.15003,
+   "lat": 42.07732
+  },
+  {
+   "id": 8177,
+   "n": "Source d'e Porte",
+   "lon": 9.16029,
+   "lat": 42.07243
+  },
+  {
+   "id": 11267,
+   "n": "Source de Funtanone",
+   "lon": 9.1555,
+   "lat": 42.0715
+  },
+  {
+   "id": 8325,
+   "n": "Source de Pizzolo",
+   "lon": 9.14246,
+   "lat": 42.07206
+  },
+  {
+   "id": 8327,
+   "n": "Fontana Nera",
+   "lon": 9.15106,
+   "lat": 42.03918
+  },
+  {
+   "id": 8332,
+   "n": "Fontaine d'Isolo",
+   "lon": 9.14196,
+   "lat": 42.03328
+  },
+  {
+   "id": 8329,
+   "n": "Fontaines de Cozzanese",
+   "lon": 9.14681,
+   "lat": 42.03162
+  },
+  {
+   "id": 8330,
+   "n": "Source des bergeries des Pozzi",
+   "lon": 9.14737,
+   "lat": 42.03207
+  },
+  {
+   "id": 8333,
+   "n": "Source de la Flasca",
+   "lon": 9.16147,
+   "lat": 42.02707
+  },
+  {
+   "id": 8335,
+   "n": "Fontaine de San Pietro di Verde",
+   "lon": 9.19524,
+   "lat": 42.0263
+  },
+  {
+   "id": 8336,
+   "n": "Fontaine de Sialella",
+   "lon": 9.20128,
+   "lat": 42.02605
+  },
+  {
+   "id": 4462,
+   "n": "Source d'Acques Suprane",
+   "lon": 9.22598,
+   "lat": 41.96505
+  },
+  {
+   "id": 4461,
+   "n": "Source de Bianca",
+   "lon": 9.23067,
+   "lat": 41.93638
+  },
+  {
+   "id": 8342,
+   "n": "Source de la Bocca di l'Agnone",
+   "lon": 9.17527,
+   "lat": 41.91029
+  },
+  {
+   "id": 8345,
+   "n": "Source San Petru",
+   "lon": 9.14787,
+   "lat": 41.8784
+  },
+  {
+   "id": 8354,
+   "n": "Fontaine du ravin de Cannone",
+   "lon": 9.23039,
+   "lat": 41.79219
+  },
+  {
+   "id": 8353,
+   "n": "Funtana di u Cannone",
+   "lon": 9.22876,
+   "lat": 41.79479
+  },
+  {
+   "id": 8355,
+   "n": "Source d'I Paliri",
+   "lon": 9.2581,
+   "lat": 41.79385
+  },
+  {
+   "id": 11471,
+   "n": "Source de Finosella",
+   "lon": 9.2597,
+   "lat": 41.8038
+  },
+  {
+   "id": 7079,
+   "n": "Source des Trois Fontaines",
+   "lon": 9.29633,
+   "lat": 41.77501
+  },
+  {
+   "id": 8357,
+   "n": "Fontaine de Radicali",
+   "lon": 9.32979,
+   "lat": 41.74163
+  },
+  {
+   "id": 4459,
+   "n": "Source de Luviu",
+   "lon": 9.23826,
+   "lat": 41.72095
+  }
+ ],
+ "exits": [
+  {
+   "at": "Ortu di u Piobbu",
+   "to": "Bonifatu",
+   "how": "Sentier de liaison par la forêt de Bonifatu. Compte 3 h 30 à la montée, donc moins dans ce sens.",
+   "then": "Auberge et route vers Calvi.",
+   "src": "https://www.l-invitu.net/randos-balagna-bonifatu.php"
+  },
+  {
+   "at": "Carrozzu",
+   "to": "Bonifatu",
+   "how": "Sentier balisé en jaune, 14 km et 5 h aller-retour depuis Bonifatu.",
+   "then": "Auberge et route vers Calvi.",
+   "src": "https://www.corsica-aventure.com/fr/le-mag/decouvrir-corse/refuge-carrozzu-depuis-bonifatu"
+  },
+  {
+   "at": "Asco Stagnu",
+   "to": "Station de Haut-Asco",
+   "road": 1,
+   "how": "La route D147 touche le GR20.",
+   "then": "Pas de bus trouvé : taxi ou hôtel.",
+   "src": "https://gr20-infos.com/en/transportation/bus-lines/"
+  },
+  {
+   "at": "Bergerie de Ballone",
+   "lat": 42.35288,
+   "lon": 8.90784,
+   "to": "Calasima",
+   "how": "Piste forestière, 1 h 30 à pied. À 25 min sous Tighjettu.",
+   "then": "Village au bout de la D318. Eau et repas à la bergerie en saison.",
+   "src": "https://outtrip.fr/gite-d-etape/bergerie-de-ballone"
+  },
+  {
+   "at": "Castel de Vergio",
+   "to": "Col de Vergio",
+   "road": 1,
+   "how": "La route D84 touche le GR20.",
+   "then": "Bus vers Corte du 18 mai au 11 octobre 2026, sauf dimanche : départ de l'hôtel à 10 h 30, 20 €.",
+   "src": "https://gr20-infos.com/en/transportation/bus-lines/"
+  },
+  {
+   "at": "Manganu",
+   "to": "Soccia ou Orto",
+   "how": "Embranchement à Bocca d'Acqua Ciarnente, à moins d'une heure avant Manganu en venant du nord. Puis 2 h 30 à 3 h.",
+   "then": "Villages reliés par la route.",
+   "src": "https://www.lonelyplanet.fr/destinations/france/corse/que-faire/faire-le-grr20"
+  },
+  {
+   "at": "Vallée du Manganellu",
+   "low": [
+    "Petra Piana",
+    "Onda"
+   ],
+   "to": "Canaglia",
+   "how": "Au point bas de l'étape classique, 1 h 15 jusqu'au village. Inaccessible par la variante des crêtes.",
+   "then": "Tattone ensuite, avec la ligne de train.",
+   "src": "http://harry.cover35.free.fr/corse0605/Mon%20GR20%202006.pdf"
+  },
+  {
+   "at": "Vizzavona",
+   "to": "Gare de Vizzavona",
+   "road": 1,
+   "how": "Route et gare sur le GR20. La meilleure sortie du parcours.",
+   "then": "Train vers Corte, Bastia et Ajaccio, jusqu'à cinq par jour.",
+   "src": "https://gr20-infos.com/en/transportation/bus-lines/"
+  },
+  {
+   "at": "Capannelle",
+   "to": "Station de Capannelle",
+   "road": 1,
+   "how": "La station est au bout de la route D169.",
+   "then": "Ghisoni par la route. Pas de bus trouvé.",
+   "src": "https://www.visorando.com/randonnee-du-refuge-d-e-capannelle-au-refuge-de-pr/"
+  },
+  {
+   "at": "Col de Verde",
+   "to": "Route D69",
+   "road": 1,
+   "how": "La route touche le GR20.",
+   "then": "Relais San Petru sur place. Pas de bus trouvé.",
+   "src": "https://www.carnetsdecorse.fr/nature-et-plein-air/gr20-traversee-corse"
+  },
+  {
+   "at": "Usciolu",
+   "to": "Cozzano",
+   "how": "Sentier de liaison, 5 km et environ 1 000 m de descente. Un marcheur l'a monté en 2 h 30.",
+   "then": "Village avec route.",
+   "src": "https://fr-fr.trails-viewer.com/trail-lrxs8/"
+  },
+  {
+   "at": "Asinau",
+   "to": "Quenza",
+   "how": "Sentier de liaison, 13 km et 877 m de descente. Durée non trouvée.",
+   "then": "Village avec route.",
+   "src": "https://fr-fr.trails-viewer.com/trail-vcrr/"
+  },
+  {
+   "at": "Col de Bavella",
+   "to": "Route D268",
+   "road": 1,
+   "how": "La route touche le GR20.",
+   "then": "Bus vers Ajaccio du 1er mai au 30 septembre, vers Porto-Vecchio en juillet et août.",
+   "src": "https://gr20-infos.com/en/transportation/bus-lines/"
+  }
+ ],
+ "transport": {
+  "date": "novembre 2026",
+  "src": "https://gr20-infos.com/en/transportation/bus-lines/",
+  "aller": [
+   {
+    "n": "Calvi → Calenzana, bus",
+    "t": "Les Beaux Voyages. En juillet et août, départs quotidiens à 13 h 15 et 19 h 30. Hors été, un départ à 15 h 45 en période scolaire. Mai, juin et septembre : à confirmer par téléphone.",
+    "tel": "+33495651135",
+    "url": "https://lesbeauxvoyages.corsica/nos-lignes-de-bus"
+   },
+   {
+    "n": "Calvi → Calenzana, taxi",
+    "t": "Une trentaine d'euros. L'aéroport de Calvi n'a pas de navette.",
+    "url": "https://gr20-infos.com/partir-de-marseille-pour-faire-le-gr20/"
+   },
+   {
+    "n": "Bastia → Calvi, train",
+    "t": "Environ 3 h avec un changement à Ponte-Leccia, 16,40 €.",
+    "url": "https://cf-corse.corsica"
+   }
+  ],
+  "retour": [
+   {
+    "n": "Conca → Sainte-Lucie-de-Porto-Vecchio",
+    "t": "Aucun bus ne monte à Conca, et la navette du gîte La Tonnelle est suspendue. Prévois un taxi pour les 7 km."
+   },
+   {
+    "n": "Sainte-Lucie → Bastia, bus",
+    "t": "Les Rapides Bleus, départs à 8 h 20 et 13 h 55 en 2026. Tous les jours du 15 juin au 15 septembre. Arrêt devant le bar U Colombu.",
+    "url": "https://rapides-bleus.com"
+   },
+   {
+    "n": "Sainte-Lucie → Porto-Vecchio, bus",
+    "t": "A Berlina, ligne C : quatre allers-retours par jour de juin à septembre.",
+    "url": "https://cc-sudcorse.fr"
+   }
+  ]
+ },
+ "official": {
+  "h": 94.91666666666667,
+  "src": "https://www.corsevacances.fr/gr20-corse/"
+ }
+}
